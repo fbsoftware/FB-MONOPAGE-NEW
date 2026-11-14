@@ -146,14 +146,17 @@ function getYoutubeVideoId(string $url): string
 /*============================
  * Render pagina completa
  =============================*/
+
 function renderPageHTML(array $data): string
 {
     $sections = $data['sections'] ?? [];
     $colors = $data['global']['colors'] ?? [];
+    $typography = $data['global']['typography'] ?? [];
 
     // Variabili CSS dalla configurazione
     $css = "<style id=\"fb-theme\">\n:root {\n";
 
+    // COLORI
     foreach ($colors as $name => $value) {
         if (
             preg_match('/^[a-zA-Z][a-zA-Z0-9-]*$/', $name) &&
@@ -162,6 +165,38 @@ function renderPageHTML(array $data): string
         ) {
             $css .= "    --color-{$name}: {$value};\n";
         }
+    }
+
+    // TIPOGRAFIA
+    $heading = $typography['heading'] ?? [];
+    $bodyFont = $typography['body'] ?? [];
+    $sizes = $typography['sizes'] ?? [];
+
+    foreach ([
+        'heading' => $heading,
+        'body' => $bodyFont
+    ] as $name => $font) {
+
+        $family = $font['fontFamily'] ?? 'Arial';
+        $weight = $font['weight'] ?? 400;
+
+        // Evita caratteri non validi nella famiglia font
+        $family = preg_replace('/[^a-zA-Z0-9 ,_-]/', '', (string)$family);
+
+        $css .= "    --font-{$name}: '{$family}';\n";
+        $css .= "    --font-weight-{$name}: " . (int)$weight . ";\n";
+    }
+
+    foreach ([
+        'h1' => 48,
+        'h2' => 36,
+        'h3' => 28,
+        'body' => 16,
+        'small' => 14
+    ] as $name => $default) {
+
+        $size = $sizes[$name] ?? $default;
+        $css .= "    --font-size-{$name}: " . (int)$size . "px;\n";
     }
 
     $css .= "}\n</style>\n";
@@ -174,17 +209,4 @@ function renderPageHTML(array $data): string
     }
 
     return $css . $body;
-}
-//============================ 
-// Risolve URL asset (immagini) per HTML pubblico
-//============================
-function resolveAssetUrl(string $path): string
-{
-    $baseUrl = APP_URL; // path pubblico del sito
-
-    if ($path === '') return '';
-    if (preg_match('#^https?://#', $path)) return $path;
-    if (strpos($path, '/') === 0) return $path;
-
-    return $baseUrl . '/' . ltrim($path, '/');
 }

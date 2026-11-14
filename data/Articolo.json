@@ -3,15 +3,15 @@
         "tema": null,
         "page": "Articolo",
         "version": "2.0",
-        "updated_at": "2026-11-05T20:40:46+01:00"
+        "updated_at": "2026-11-11T18:45:59+01:00"
     },
     "global": {
         "colors": {
             "primary": "#066a0d",
-            "secondary": "#51d661",
+            "secondary": "#4cc25a",
             "accent": "#ffa500",
             "text": "#222222",
-            "bg": "#aaf3b9"
+            "bg": "#a1f7b2"
         },
         "typography": {
             "heading": {
@@ -34,6 +34,68 @@
     },
     "sections": [
         {
+            "id": "w1794246479744_1",
+            "background": "#ffffff",
+            "height": "100",
+            "padding": "0",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "w1794246479744_2",
+                    "height": 100,
+                    "width": 30,
+                    "widgets": [
+                        {
+                            "id": "w1794246479744_3",
+                            "type": "header",
+                            "props": {
+                                "text": "ARTICOLI",
+                                "level": "h1",
+                                "align": "center",
+                                "color": "var(--color-bg)",
+                                "padding": 20,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
+                            }
+                        }
+                    ],
+                    "background": "var(--color-primary)",
+                    "padding": 0,
+                    "margin": 0
+                },
+                {
+                    "id": "w1794246479744_4",
+                    "width": 70,
+                    "widgets": [
+                        {
+                            "id": "w1794246479744_6",
+                            "type": "richtext",
+                            "props": {
+                                "html": "<p>Esempi di articoli corredati da immagini, con icone e separatore.<\/p>",
+                                "padding": 0,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": "",
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global"
+                            }
+                        }
+                    ],
+                    "background": "var(--color-secondary)",
+                    "customCss": "\n",
+                    "padding": 20,
+                    "height": 100,
+                    "margin": 0
+                }
+            ],
+            "customCss": "gap:0px;\n"
+        },
+        {
             "id": "sec-1791205215187-545",
             "background": "var(--color-bg)",
             "padding": "20",
@@ -41,7 +103,7 @@
             "columns": [
                 {
                     "id": "col-1791214818607-223",
-                    "width": 10,
+                    "width": 29,
                     "widgets": [
                         {
                             "id": "w1791214973909_5",
@@ -65,15 +127,32 @@
                                 "margin": 0,
                                 "customCss": "",
                                 "iconCss": "",
+                                "customClass": "",
+                                "icone": "https:\/\/fonts.google.com\/icons?hl=it"
+                            }
+                        },
+                        {
+                            "id": "w1794323094617_1",
+                            "type": "richtext",
+                            "props": {
+                                "html": "<p>Scrivi qui il testo ecco fatto<\/p>",
+                                "padding": 0,
+                                "margin": 0,
+                                "fontFamily": "Georgia",
+                                "fontWeight": "700",
+                                "fontSize": "h2",
+                                "customCss": "",
                                 "customClass": ""
                             }
                         }
                     ],
-                    "height": 300
+                    "height": 327,
+                    "padding": 0,
+                    "margin": 0
                 },
                 {
                     "id": "col-1791205215187-866",
-                    "width": 50,
+                    "width": 31,
                     "widgets": [
                         {
                             "id": "w1791205303416_1",
@@ -82,11 +161,13 @@
                                 "src": "assets\/images\/auto.jpg",
                                 "alt": "",
                                 "align": "right",
-                                "height": "292",
+                                "height": "231",
                                 "customCss": "",
                                 "imgCss": "border-radius:10px;",
                                 "customClass": "ombra",
-                                "lightbox": true
+                                "lightbox": true,
+                                "margin": 0,
+                                "padding": 0
                             }
                         }
                     ],
@@ -97,29 +178,26 @@
                     "width": 34,
                     "widgets": [
                         {
+                            "id": "w1794248638294_1",
+                            "type": "spacer",
+                            "props": {
+                                "text": "",
+                                "height": "52",
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
                             "id": "w1791205348883_2",
                             "type": "header",
                             "props": {
                                 "text": "Ferrari gialla",
                                 "level": "h2",
                                 "align": "left",
-                                "color": "#000000",
+                                "color": "var(--color-primary)",
                                 "padding": 20,
                                 "margin": 0,
                                 "customCss": "",
-                                "customClass": ""
-                            }
-                        },
-                        {
-                            "id": "w1791205351573_3",
-                            "type": "text",
-                            "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": "20",
-                                "margin": 0,
-                                "customCss": "padding:0 20px;",
                                 "customClass": ""
                             }
                         },
@@ -216,42 +294,37 @@
                     "width": 50,
                     "widgets": [
                         {
+                            "id": "w1794248796867_4",
+                            "type": "spacer",
+                            "props": {
+                                "text": "",
+                                "height": "85",
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
                             "id": "wid-1791214256694-379",
                             "type": "header",
                             "props": {
                                 "text": "Fonteney",
                                 "level": "h2",
                                 "align": "left",
-                                "color": "#000000",
-                                "padding": 20,
+                                "color": "var(--color-primary)",
+                                "padding": "0",
                                 "margin": 0,
                                 "customCss": "",
                                 "customClass": ""
                             }
                         },
                         {
-                            "id": "wid-1791214256694-188",
-                            "type": "text",
+                            "id": "w1794248688938_2",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": "0",
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "padding": 0,
                                 "margin": 0,
-                                "customCss": "padding:0 20px;",
-                                "customClass": ""
-                            }
-                        },
-                        {
-                            "id": "wid-1791214256694-67",
-                            "type": "text",
-                            "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": "20",
-                                "margin": 0,
-                                "customCss": "padding:0 20px;",
+                                "customCss": "",
                                 "customClass": ""
                             }
                         }
@@ -259,9 +332,26 @@
                 }
             ],
             "height": "400"
+        },
+        {
+            "id": "sec-1794418585398-607",
+            "background": "#ffffff",
+            "height": 450,
+            "padding": "0",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "col-1794418585398-527",
+                    "height": 450,
+                    "width": 50,
+                    "widgets": [],
+                    "padding": 20,
+                    "margin": 20
+                }
+            ]
         }
     ],
     "selectedType": "section",
-    "selectedId": "sec-1791214645192-482",
+    "selectedId": "sec-1794418512251-430",
     "isDirty": true
 }

@@ -1,0 +1,140 @@
+{
+    "meta": {
+        "tema": null,
+        "page": "beb",
+        "version": "2.0",
+        "updated_at": "2026-11-09T19:19:05+01:00"
+    },
+    "global": {
+        "colors": {
+            "primary": "#066a0d",
+            "secondary": "#4cc25a",
+            "accent": "#ffa500",
+            "text": "#222222",
+            "bg": "#a1f7b2"
+        },
+        "typography": {
+            "heading": {
+                "fontFamily": "Inter",
+                "weight": 400
+            },
+            "body": {
+                "fontFamily": "Inter",
+                "weight": 400
+            },
+            "sizes": {
+                "h1": 48,
+                "h2": 36,
+                "h3": 28,
+                "body": 16,
+                "small": 14
+            }
+        },
+        "fonts": []
+    },
+    "sections": [
+        {
+            "id": "w1794247753922_1",
+            "background": "#ffffff",
+            "height": "100",
+            "padding": "0",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "w1794247753922_2",
+                    "height": 100,
+                    "width": 30,
+                    "widgets": [
+                        {
+                            "id": "w1794247753922_3",
+                            "type": "header",
+                            "props": {
+                                "text": "ALLOGGI",
+                                "level": "h2",
+                                "align": "center",
+                                "color": "var(--color-bg)",
+                                "padding": 20,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ],
+                    "background": "var(--color-primary)"
+                },
+                {
+                    "id": "w1794247753922_4",
+                    "width": 70,
+                    "widgets": [
+                        {
+                            "id": "w1794247753922_5",
+                            "type": "header",
+                            "props": {
+                                "text": "B & B",
+                                "level": "h2",
+                                "align": "left",
+                                "color": "var(--color-primary)",
+                                "padding": "0",
+                                "margin": 0,
+                                "customCss": "\n",
+                                "customClass": ""
+                            }
+                        },
+                        {
+                            "id": "w1794247753922_6",
+                            "type": "richtext",
+                            "props": {
+                                "html": "<p>Bed and breakfast.<\/p>",
+                                "padding": 0,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ],
+                    "background": "var(--color-secondary)",
+                    "customCss": "\n",
+                    "padding": 20,
+                    "height": 100
+                }
+            ],
+            "customCss": "gap:0px;\n"
+        },
+        {
+            "id": "sec-1794247453627-746",
+            "background": "var(--color-bg)",
+            "height": 450,
+            "padding": "0",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "col-1794247453627-363",
+                    "height": 450,
+                    "width": 100,
+                    "widgets": [
+                        {
+                            "id": "w1794247478113_1",
+                            "type": "image",
+                            "props": {
+                                "src": "assets\/images\/beb.webp",
+                                "alt": "beb",
+                                "align": "center",
+                                "height": 300,
+                                "margin": 0,
+                                "padding": 0,
+                                "lightbox": true,
+                                "customCss": "",
+                                "imgCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ],
+                    "padding": 20
+                }
+            ]
+        }
+    ],
+    "selectedType": "column",
+    "selectedId": "col-1794247453627-363",
+    "isDirty": true
+}

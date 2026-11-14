@@ -406,16 +406,24 @@ editor.widgets.header = {
         label: "Titolo",
         icon: "📌",
 
-        defaultProps: {
-            text: "Titolo ---",
-            level: "h2",
-            align: "center",    
-            color:"#000000",
-            padding:20,
-            margin:0  ,
-            customCss:"",
-            customClass:""
-        },
+        
+defaultProps: {
+    text: "Titolo ---",
+    level: "h2",
+    align: "center",
+    color: "#000000",
+
+    // Tipografia
+    fontFamily: "global-heading",
+    fontWeight: "global",
+    fontSize: "global",
+
+    padding: 20,
+    margin: 0,
+    customCss: "",
+    customClass: ""
+},
+
 
 fields:{
     text:{
@@ -433,6 +441,48 @@ fields:{
             h3:"H3"
         }
     },
+
+fontFamily: {
+    type: "select",
+    label: "Font",
+    group: "tipografia",
+    options: {
+        "global-heading": "Globale Heading",
+        "global-body": "Globale Body",
+        "Arial": "Arial",
+        "Verdana": "Verdana",
+        "Georgia": "Georgia",
+        "Inter": "Inter",
+        "Montserrat": "Montserrat"
+    }
+},
+
+    fontWeight: {
+        type: "select",
+        label: "Peso font",
+        group: "tipografia",
+        options: {
+            "global": "Globale",
+            "400": "Regular",
+            "600": "Semi-bold",
+            "700": "Bold"
+        }
+    },
+
+    fontSize: {
+        type: "select",
+        label: "Dimensione",
+        group: "tipografia",
+        options: {
+            "global": "Globale (Tag)",
+            "h1": "H1",
+            "h2": "H2",
+            "h3": "H3",
+            "body": "Body",
+            "small": "Small"
+        }
+    },
+
     align:{
         type:"select",
         label:"Allineamento",
@@ -473,24 +523,63 @@ fields:{
 }
 } ,  
 
-        render: function(widget){
+
+render: function(widget) {
 
     const p = widget.props || {};
-    const tag = p.level ?? "h2";
+
+    // TAG HTML
+    const allowedTags = ["h1", "h2", "h3"];
+    const tag = allowedTags.includes(p.level) ? p.level : "h2";
+
+    // FONT
+    let fontFamily = "var(--font-heading)";
+
+    if (p.fontFamily === "global-body") {
+        fontFamily = "var(--font-body)";
+    } else if (
+        p.fontFamily &&
+        p.fontFamily !== "global-heading"
+    ) {
+        fontFamily = `'${p.fontFamily.replace(/'/g, "")}'`;
+    }
+
+    // PESO
+    let fontWeight = p.fontFamily === "global-body"
+        ? "var(--font-weight-body)"
+        : "var(--font-weight-heading)";
+
+    if (["400", "600", "700"].includes(String(p.fontWeight))) {
+        fontWeight = String(p.fontWeight);
+    }
+
+    // DIMENSIONE
+    const allowedSizes = ["h1", "h2", "h3", "body", "small"];
+
+    const size = allowedSizes.includes(p.fontSize)
+        ? p.fontSize
+        : tag;
+
+    const fontSize = `var(--font-size-${size})`;
 
     return `
         <div class="widget-header ${p.customClass || ''}">
             <${tag} style="
+                font-family:${fontFamily};
+                font-weight:${fontWeight};
+                font-size:${fontSize};
                 text-align:${p.align ?? "left"};
                 color:${p.color ?? "#000"};
                 padding:${p.padding ?? 0}px;
                 margin:${p.margin ?? 0}px;
-                ${p.customCss ?? ""}">
+                ${p.customCss ?? ""}
+            ">
                 ${p.text ?? ""}
             </${tag}>
         </div>
     `;
 }
+
 };
 // ==================================================
 // WIDGET TEXT
@@ -646,13 +735,18 @@ defaultProps:{
 // ==================================================
 editor.widgets.richtext = {
 
-    label: "Richtext",
-    icon: "📄",
+    label: "Editor",
+            icon:"📝",
 
     defaultProps: {
         html: "<p>Scrivi qui il testo...</p>",
+        color: "global-text",
+        customColor: "#222222",
         padding: 0,
         margin: 0,
+        fontFamily: "global-body",
+        fontWeight: "global",
+        fontSize: "global",
         customCss: "",
         customClass:""
     },
@@ -664,7 +758,69 @@ editor.widgets.richtext = {
             group: "contenuto"
         },
 
-        padding: {
+        fontFamily: {
+            type: "select",
+            label: "Font",
+            group: "tipografia",
+            options: {
+                "global-body": "Globale Body",
+                "global-heading": "Globale Heading",
+                "Arial": "Arial",
+                "Verdana": "Verdana",
+                "Georgia": "Georgia",
+                "Inter": "Inter",
+                "Roboto": "Roboto",
+                "Poppins": "Poppins",
+                "Montserrat": "Montserrat"
+            }
+        },
+
+        fontWeight: {
+            type: "select",
+            label: "Peso font",
+            group: "tipografia",
+            options: {
+                "global": "Globale",
+                "400": "Regular",
+                "600": "Semi-bold",
+                "700": "Bold"
+            }
+        },
+
+        fontSize: {
+            type: "select",
+            label: "Dimensione",
+            group: "tipografia",
+            options: {
+                "global": "Globale",
+                "h1": "H1",
+                "h2": "H2",
+                "h3": "H3",
+                "body": "Body",
+                "small": "Small"
+            }
+        },
+
+        color: {
+            type: "select",
+            label: "Colore testo",
+            group: "tipografia",
+            options: {
+                "global-text": "Globale testo",
+                "global-primary": "Globale primario",
+                "global-secondary": "Globale secondario",
+                "global-accent": "Globale accent",
+                "custom": "Personalizzato"
+            }
+        },
+
+        customColor: {
+            type: "color",
+            label: "Colore personalizzato",
+            group: "tipografia"
+        },
+
+                padding: {
             type: "number",
             label: "Padding px",
             group: "stile"
@@ -688,20 +844,71 @@ editor.widgets.richtext = {
     }
     },
 
-    render(widget) {
+    
+render(widget) {
 
-        const p = widget.props || {};
+    const p = widget.props || {};
 
-        return `
-            <div class="widget-richtext ${p.customClass}" style="
-                padding:${p.padding ?? 0}px;
-                margin:${p.margin ?? 0}px;
-                ${p.customCss ?? ""}
-            ">
-                ${p.html ?? ""}
-            </div>
-        `;
+    // FONT
+    let fontFamily = "var(--font-body)";
+
+    if (p.fontFamily === "global-heading") {
+        fontFamily = "var(--font-heading)";
+    }  else if (
+    p.fontFamily &&
+    p.fontFamily !== "global-body"
+) {
+    fontFamily = `'${p.fontFamily}'`;
+}
+
+    // PESO
+    let fontWeight =
+        p.fontFamily === "global-heading"
+            ? "var(--font-weight-heading)"
+            : "var(--font-weight-body)";
+
+    if (p.fontWeight && p.fontWeight !== "global") {
+        fontWeight = p.fontWeight;
     }
+
+    // DIMENSIONE
+    const allowedSizes = [
+        "h1", "h2", "h3", "body", "small"
+    ];
+
+    const size = allowedSizes.includes(p.fontSize)
+        ? p.fontSize
+        : "body";
+
+    const fontSize = `var(--font-size-${size})`;
+
+    // COLORE TESTO
+    const colorMap = {
+        "global-text": "var(--color-text)",
+        "global-primary": "var(--color-primary)",
+        "global-secondary": "var(--color-secondary)",
+        "global-accent": "var(--color-accent)"
+    };
+
+    const color = p.color === "custom"
+        ? (p.customColor || "#222222")
+        : (colorMap[p.color] || "var(--color-text)");
+
+    return `
+        <div class="widget-richtext ${p.customClass ?? ""}" style="
+            font-family:${fontFamily};
+            font-weight:${fontWeight};
+            font-size:${fontSize};
+            color:${color};
+            padding:${p.padding ?? 0}px;
+            margin:${p.margin ?? 0}px;
+            ${p.customCss ?? ""}
+        ">
+            ${p.html ?? ""}
+        </div>
+    `;
+}
+
 };
 // ==================================================
 // WIDGET IMAGE
@@ -1342,6 +1549,126 @@ editor.widgets.spacer = {
             `;
         }
  };
+
+
+ // ==================================================
+ // WIDGET SEPARATOR
+ // ==================================================
+ editor.widgets.separator = {
+
+     label: "Separatore",
+     icon: "➖",
+
+     defaultProps: {
+         width: 100,
+         height: 2,
+         padding: 0,
+         margin: 10,
+         color: "global-text",
+         customColor: "#222222",
+         customCss: "",
+         customClass: ""
+     },
+
+     fields: {
+
+         width: {
+             type: "number",
+             label: "Larghezza %",
+             min: 1,
+             max: 100,
+             group: "contenuto"
+         },
+
+         height: {
+             type: "number",
+             label: "Spessore px",
+             min: 1,
+             group: "contenuto"
+         },
+
+         padding: {
+             type: "number",
+             label: "Padding px",
+             group: "stile"
+         },
+
+         margin: {
+             type: "number",
+             label: "Margin px",
+             group: "stile"
+         },
+
+         color: {
+             type: "select",
+             label: "Colore linea",
+             group: "stile",
+             options: {
+                 "global-text": "Globale testo",
+                 "global-primary": "Globale primario",
+                 "global-secondary": "Globale secondario",
+                 "global-accent": "Globale accent",
+                 "custom": "Personalizzato"
+             }
+         },
+
+         customColor: {
+             type: "color",
+             label: "Colore personalizzato",
+             group: "stile"
+         },
+
+         customCss: {
+             type: "textarea",
+             label: "CSS personalizzato",
+             group: "avanzate"
+         },
+
+         customClass: {
+             type: "text",
+             label: "Classe CSS",
+             group: "avanzate"
+         }
+     },
+
+     render: function(widget) {
+
+         const p = widget.props || {};
+
+         // COLORE
+         const colorMap = {
+             "global-text": "var(--color-text)",
+             "global-primary": "var(--color-primary)",
+             "global-secondary": "var(--color-secondary)",
+             "global-accent": "var(--color-accent)"
+         };
+
+         const color = p.color === "custom"
+             ? (p.customColor || "#222222")
+             : (colorMap[p.color] || "var(--color-text)");
+
+         return `
+             <div class="widget-separator ${p.customClass ?? ""}"
+                  style="
+                     width:100%;
+                     box-sizing:border-box;
+                     padding:${p.padding ?? 0}px;
+                     margin:${p.margin ?? 10}px 0;
+                     ${p.customCss ?? ""}
+                  ">
+
+                 <div style="
+                     width:${p.width ?? 100}%;
+                     height:${p.height ?? 2}px;
+                     background-color:${color};
+                     margin:0 auto;
+                 "></div>
+
+             </div>
+         `;
+     }
+ };
+
 // ==================================================
 // WIDGET ICON
 // ==================================================
@@ -1364,7 +1691,7 @@ editor.widgets.icon = {
 
     fields: {
         name: {
-            type: "text",
+            type: "iconPicker",
             label: "Nome icona",
             group: "contenuto"
         },
@@ -1465,8 +1792,8 @@ editor.widgets.divider = {
         },
 
         fields:{
-            name:{
-                type:"text",
+            name: {
+                type: "iconPicker",
                 label: "Nome icona",
                 group: "contenuto"
             },
@@ -1748,7 +2075,12 @@ editor.renderInspector = function(widget, def){
 $("#tabs > div").each(function(i){
 });
     const $panel = $("#widget-inspector");
-    $panel.empty();
+        // Rimuove eventuali istanze TinyMCE prima di ricostruire l'Inspector
+        if (window.tinymce) {
+            tinymce.get("fb-richtext-editor")?.remove();
+        }
+
+$panel.empty();
 
     if(!widget || !def){
         $panel.html("<p>Widget non trovato.</p>");
@@ -1773,13 +2105,14 @@ $panel.append(`
 
     if(!def.fields) return;
 
-    const groupOrder = editor.inspectorGroupOrder || [
-        "contenuto",
-        "stile",
-        "immagini",
-        "overlay",
-        "avanzate"
-    ];
+const groupOrder = editor.inspectorGroupOrder || [
+    "contenuto",
+    "tipografia",
+    "stile",
+    "immagini",
+    "overlay",
+    "avanzate"
+];
 
     const groups = {};
 
@@ -1802,7 +2135,11 @@ $panel.append(`
 
         if(!groups[groupName] || !groups[groupName].length) return;
 
-        const isOpen = editor.state.openInspectorGroup === groupName;
+        const isOpen =
+            groupName === "contenuto" &&
+            widget.type === "richtext"
+                ? true
+                : editor.state.openInspectorGroup === groupName;
         const openClass = isOpen ? "open" : "";
         const openStyle = isOpen ? "" : 'style="display:none;"';
 
@@ -1853,8 +2190,61 @@ groups[groupName].forEach(fieldName => {
         `;
 
         $panel.append(html);
+    }); // Fine groupOrder.forEach
+
+    // DEBUG TinyMCE
+    const richTextElement = document.getElementById("fb-richtext-editor");
+
+    console.log("DEBUG TinyMCE:", {
+        elemento: richTextElement,
+        libreria: typeof window.tinymce,
+        visibile: richTextElement
+            ? $(richTextElement).is(":visible")
+            : false
     });
-};
+
+    if (richTextElement && window.tinymce) {
+
+        tinymce.init({
+            target: richTextElement,
+            license_key: "gpl",
+
+            menubar: false,
+            plugins: "lists link code",
+
+            toolbar:
+                "undo redo | blocks | bold italic underline | " +
+                "bullist numlist | alignleft aligncenter alignright | " +
+                "link | code",
+
+            toolbar_mode: "sliding",
+            height: 350,
+            branding: false,
+            promotion: false,
+
+            setup: function(tinyEditor) {
+
+tinyEditor.on("input change undo redo", function(e) {
+
+    const field = richTextElement.dataset.field;
+
+    if (!widget || !field) return;
+
+    widget.props[field] = tinyEditor.getContent();
+    editor.state.isDirty = true;
+
+    if (["change", "undo", "redo"].includes(e.type)) {
+        editor.render();
+    }
+});
+            }
+
+    }).catch(function(error) {
+        console.error("Errore TinyMCE:", error);
+    });
+}
+
+}; // Fine editor.renderInspector
 
 //==================================
 // inspector generico per elementi
@@ -1881,13 +2271,14 @@ editor.renderElementInspector = function(title, target, fields, dataAttr){
     </div>
 `);
 
-    const groupOrder = editor.inspectorGroupOrder || [
-        "contenuto",
-        "stile",
-        "immagini",
-        "overlay",
-        "avanzate"
-    ];
+const groupOrder = editor.inspectorGroupOrder || [
+    "contenuto",
+    "tipografia",
+    "stile",
+    "immagini",
+    "overlay",
+    "avanzate"
+];
 
     const groups = {};
 
@@ -2035,73 +2426,118 @@ if(field.type === "number"){
             </select>
         `;
     }
+ 
 
-    
-if (field.type === "image_picker") {
+    if (field.type === "iconPicker") {
 
-    const imagePath = String(value || "");
+        const iconName = String(value ?? "home");
 
-    // Evita di inserire direttamente valori non sicuri nell'HTML.
-    const escapeHtml = str => String(str).replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    }[c]));
+        const escapeHtml = str => String(str).replace(
+            /[&<>"']/g,
+            c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c])
+        );
 
-    const imageUrl = imagePath
-        ? editor.resolveAssetUrl(imagePath)
-        : "";
+        input = `
+            <div class="icon-picker-slot">
 
-    const fileName = imagePath
-        ? imagePath.split("/").pop()
-        : "";
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    gap:10px;
+                    margin-bottom:8px;
+                ">
+                    <span class="material-symbols-outlined"
+                        style="font-size:32px;">
+                        ${escapeHtml(iconName)}
+                    </span>
 
-    input = `
-        <div class="image-picker-slot">
-
-            <button type="button"
-                    class="open-inspector-media"
-                    data-media-field="${fieldName}">
-                🖼️ Scegli immagine
-            </button>
-
-            ${imageUrl ? `
-                <div class="image-picker-current"
-                     style="margin-top:12px;">
-
-                    <img src="${escapeHtml(imageUrl)}"
-                         alt="${escapeHtml(fileName)}"
-                         style="
-                            width:100%;
-                            max-height:160px;
-                            object-fit:contain;
-                            border:1px solid #ddd;
-                            border-radius:5px;
-                         ">
-
-                    <div style="
-                        font-size:12px;
-                        margin-top:6px;
-                        overflow-wrap:anywhere;
-                    ">
-                        ${escapeHtml(fileName)}
-                    </div>
-
-                    <button type="button"
-                            class="remove-inspector-image"
-                            data-media-field="${fieldName}"
-                            style="margin-top:8px;">
-                        Rimuovi immagine
-                    </button>
-
+                    <input type="text"
+                        ${attr}
+                        value="${escapeHtml(iconName)}"
+                        placeholder="Nome icona">
                 </div>
-            ` : ""}
 
-        </div>
-    `;
-}
+                <button type="button"
+                        class="open-icon-picker"
+                        data-icon-field="${escapeHtml(fieldName)}">
+                    Scegli icona
+                </button>
+
+            </div>
+        `;
+    }
+
+    if (field.type === "image_picker") {
+
+        const imagePath = String(value || "");
+
+        // Evita di inserire direttamente valori non sicuri nell'HTML.
+        const escapeHtml = str => String(str).replace(/[&<>"']/g, c => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[c]));
+
+        const imageUrl = imagePath
+            ? editor.resolveAssetUrl(imagePath)
+            : "";
+
+        const fileName = imagePath
+            ? imagePath.split("/").pop()
+            : "";
+
+        input = `
+            <div class="image-picker-slot">
+
+                <button type="button"
+                        class="open-inspector-media"
+                        data-media-field="${fieldName}">
+                    🖼️ Scegli immagine
+                </button>
+
+                ${imageUrl ? `
+                    <div class="image-picker-current"
+                        style="margin-top:12px;">
+
+                        <img src="${escapeHtml(imageUrl)}"
+                            alt="${escapeHtml(fileName)}"
+                            style="
+                                width:100%;
+                                max-height:160px;
+                                object-fit:contain;
+                                border:1px solid #ddd;
+                                border-radius:5px;
+                            ">
+
+                        <div style="
+                            font-size:12px;
+                            margin-top:6px;
+                            overflow-wrap:anywhere;
+                        ">
+                            ${escapeHtml(fileName)}
+                        </div>
+
+                        <button type="button"
+                                class="remove-inspector-image"
+                                data-media-field="${fieldName}"
+                                style="margin-top:8px;">
+                            Rimuovi immagine
+                        </button>
+
+                    </div>
+                ` : ""}
+
+            </div>
+        `;
+    }
 
     if(field.type === "menuItems")    {
     let items = value;
@@ -2159,24 +2595,17 @@ html += `
 
     return html;
     }
-    if(field.type === "richtext"){
-    input = `
-        <div class="richtext-toolbar">
-            <button type="button" data-rich-cmd="bold">B</button>
-            <button type="button" data-rich-cmd="italic">I</button>
-            <button type="button" data-rich-cmd="insertUnorderedList">• Lista</button>
-            <button type="button" data-rich-format="p">P</button>
-            <button type="button" data-rich-format="h2">H2</button>
-            <button type="button" data-rich-link="1">Link</button>
-            <button type="button" data-rich-image="1">Img</button>
-        </div>
-
-        <div class="richtext-editor"
-             contenteditable="true"
-             data-field="${fieldName}">
-            ${value}
-        </div>
-    `;
+     if (field.type === "richtext") {
+        input = `
+            <textarea
+                id="fb-richtext-editor"
+                class="richtext-tinymce"
+                data-field="${fieldName}"
+            >${String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")}</textarea>
+        `;
     }
     if (field.type === "galleryFolderSelect") {
     const folders = editor.galleryFolders || [];
@@ -2243,8 +2672,7 @@ html += `
 
     return input;
 };
-
-//=================================
+// //=================================
 // Render widget
 //================================= 
 editor.renderWidget = function(widget){
@@ -2509,3 +2937,166 @@ editor.openWidgetInspector = function(id) {
 
 };
 
+//========================================
+// Material Icons List
+//========================================
+editor.materialIcons = [
+    "home", "search", "settings", "menu",
+    "close", "check", "add", "remove",
+    "edit", "delete", "save", "download",
+    "upload", "refresh", "arrow_back", "arrow_forward",
+    "arrow_upward", "arrow_downward",
+    "chevron_left", "chevron_right",
+    "expand_more", "expand_less",
+    "favorite", "star", "person", "group",
+    "account_circle", "mail", "call", "chat",
+    "notifications", "info", "help", "warning",
+    "error", "check_circle", "cancel", "visibility",
+    "visibility_off", "lock", "lock_open",
+    "image", "photo_library", "perm_media",
+    "folder", "folder_open", "description",
+    "link", "language", "public", "share",
+    "shopping_cart", "shopping_bag", "store",
+    "calendar_month", "schedule", "event",
+    "location_on", "map", "directions",
+    "computer", "smartphone", "tablet",
+    "print", "content_copy", "content_paste",
+    "format_bold", "format_italic", "format_align_center",
+    "format_align_left", "format_align_right",
+    "dashboard", "widgets", "view_column",
+    "view_agenda", "layers", "palette",
+    "code", "build", "tune", "filter_list"
+];
+//========================================
+// Open Icon Picker Modal
+//========================================
+$(document).on("click", ".open-icon-picker", function(e) {
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const fieldName = $(this).attr("data-icon-field");
+
+    editor.openIconPicker(fieldName);
+});
+editor.openIconPicker = function(fieldName) {
+
+    $(".fb-icon-picker-modal").remove();
+
+    const escapeHtml = str => String(str).replace(
+        /[&<>"']/g,
+        c => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[c])
+    );
+
+    const modal = $(`
+        <div class="fb-icon-picker-modal" style="
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.55);
+            z-index:99999;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        ">
+            <div style="
+                width:650px;
+                max-width:95vw;
+                max-height:85vh;
+                background:white;
+                padding:20px;
+                border-radius:8px;
+                display:flex;
+                flex-direction:column;
+                gap:12px;
+            ">
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                ">
+                    <strong>Scegli icona</strong>
+                    <button type="button" class="fb-icon-close">✕</button>
+                </div>
+
+                <input type="search"
+                       class="fb-icon-search"
+                       placeholder="Cerca icona...">
+
+                <div class="fb-icon-grid" style="
+                    display:grid;
+                    grid-template-columns:repeat(auto-fill,minmax(95px,1fr));
+                    gap:8px;
+                    overflow-y:auto;
+                    padding:5px;
+                "></div>
+            </div>
+        </div>
+    `);
+
+    $("body").append(modal);
+
+    function renderIcons(filter = "") {
+
+        const grid = modal.find(".fb-icon-grid");
+        grid.empty();
+
+        editor.materialIcons
+            .filter(name => name.includes(filter.toLowerCase()))
+            .forEach(name => {
+
+                const button = $(`
+                    <button type="button" style="
+                        display:flex;
+                        flex-direction:column;
+                        align-items:center;
+                        gap:5px;
+                        padding:10px 4px;
+                        border:1px solid #ddd;
+                        background:#fff;
+                        border-radius:5px;
+                        cursor:pointer;
+                    ">
+                        <span class="material-symbols-outlined"
+                              style="font-size:30px;"></span>
+                        <small style="font-size:10px;overflow-wrap:anywhere;"></small>
+                    </button>
+                `);
+
+                button.find("span").text(name);
+                button.find("small").text(name);
+
+                button.on("click", function() {
+
+                    const input = $(
+                        `[data-field="${fieldName}"]`
+                    );
+
+                    input.val(name).trigger("input").trigger("change");
+
+                    modal.remove();
+                });
+
+                grid.append(button);
+            });
+    }
+
+    renderIcons();
+
+    modal.find(".fb-icon-search").on("input", function() {
+        renderIcons($(this).val().trim());
+    });
+
+    modal.find(".fb-icon-close").on("click", function() {
+        modal.remove();
+    });
+
+    modal.on("click", function(e) {
+        if (e.target === this) modal.remove();
+    });
+};

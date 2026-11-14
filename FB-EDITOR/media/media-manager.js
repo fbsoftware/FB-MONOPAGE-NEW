@@ -231,10 +231,6 @@ window.FBMediaManager = {
 // Eventi interfaccia
 // ==========================================
 
-$(document).on("click", "#open-media-manager", function() {
-    FBMediaManager.open();
-});
-
 $(document).on("click", "#fb-media-close", function() {
     FBMediaManager.close();
 });

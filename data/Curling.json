@@ -1,0 +1,177 @@
+{
+    "meta": {
+        "tema": null,
+        "page": "Curling",
+        "version": "2.0",
+        "updated_at": "2026-11-09T18:31:30+01:00"
+    },
+    "global": {
+        "colors": {
+            "primary": "#066a0d",
+            "secondary": "#4cc25a",
+            "accent": "#ffa500",
+            "text": "#222222",
+            "bg": "#a1f7b2"
+        },
+        "typography": {
+            "heading": {
+                "fontFamily": "Inter",
+                "weight": 400
+            },
+            "body": {
+                "fontFamily": "Inter",
+                "weight": 400
+            },
+            "sizes": {
+                "h1": 48,
+                "h2": 36,
+                "h3": 28,
+                "body": 16,
+                "small": 14
+            }
+        },
+        "fonts": []
+    },
+    "sections": [
+        {
+            "id": "sec-1794155071809-76",
+            "background": "#ffffff",
+            "height": "125",
+            "padding": "0",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "col-1794155071809-107",
+                    "height": 100,
+                    "width": 30,
+                    "widgets": [
+                        {
+                            "id": "w1794154330557_1",
+                            "type": "header",
+                            "props": {
+                                "text": "CURLING",
+                                "level": "h2",
+                                "align": "center",
+                                "color": "var(--color-bg)",
+                                "padding": 20,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ],
+                    "background": "var(--color-primary)"
+                },
+                {
+                    "id": "col-1794155130103-278",
+                    "width": 70,
+                    "widgets": [
+                        {
+                            "id": "w1794154463726_3",
+                            "type": "header",
+                            "props": {
+                                "text": "Il curling",
+                                "level": "h2",
+                                "align": "left",
+                                "color": "var(--color-primary)",
+                                "padding": "0",
+                                "margin": 0,
+                                "customCss": "\n",
+                                "customClass": ""
+                            }
+                        },
+                        {
+                            "id": "w1794154436280_2",
+                            "type": "richtext",
+                            "props": {
+                                "html": "<p>Sport invernali<\/p>",
+                                "padding": 0,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ],
+                    "background": "var(--color-secondary)",
+                    "customCss": "\n",
+                    "padding": 20,
+                    "height": 100
+                }
+            ],
+            "customCss": "gap:0px;\n"
+        },
+        {
+            "id": "sec-1794152898735-210",
+            "background": "var(--color-bg)",
+            "height": "530",
+            "padding": "20",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "col-1794152898735-72",
+                    "height": 450,
+                    "width": 68,
+                    "widgets": [
+                        {
+                            "id": "w1794152937294_1",
+                            "type": "imageSlide",
+                            "props": {
+                                "folder": "varie",
+                                "height": "450",
+                                "interval": "3000",
+                                "showArrows": false,
+                                "showDots": false,
+                                "customCss": "padding:0 auto;\n",
+                                "customClass": ""
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "col-1794153108455-943",
+                    "width": 32,
+                    "widgets": [
+                        {
+                            "id": "w1794153255068_4",
+                            "type": "spacer",
+                            "props": {
+                                "text": "",
+                                "height": "102",
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
+                            "id": "w1794153116651_2",
+                            "type": "header",
+                            "props": {
+                                "text": "Il curling",
+                                "level": "h1",
+                                "align": "left",
+                                "color": "var(--color-primary)",
+                                "padding": 20,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
+                            "id": "w1794153227808_3",
+                            "type": "richtext",
+                            "props": {
+                                "html": "<p>Il <span class=\"xt0psk2 x1ghz6dp x1717udv x1wty727 x4gjf66 x15eiy0f x1lziwak x15472z4 x1qlqyl8 x15bjb6t x1s688f x14rh7hd xdj266r\" data-d-component=\"text\" data-d-inline=\"\">curling<\/span> &egrave; uno sport invernale di squadra in cui i giocatori fanno scivolare pesanti pietre di granito sul ghiaccio, cercando di avvicinarle il pi&ugrave; possibile a un bersaglio circolare. Le scope servono a regolare la traiettoria e la velocit&agrave; delle pietre. 🥌<\/p>",
+                                "padding": "19",
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "selectedType": null,
+    "selectedId": null,
+    "isDirty": true
+}

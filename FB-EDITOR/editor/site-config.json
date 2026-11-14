@@ -1,10 +1,10 @@
 {
     "colors": {
         "primary": "#066a0d",
-        "secondary": "#51d661",
+        "secondary": "#4cc25a",
         "accent": "#ffa500",
         "text": "#222222",
-        "bg": "#aaf3b9"
+        "bg": "#a1f7b2"
     },
     "typography": {
         "heading": {

@@ -1,23 +1,3 @@
-:root {
-/* 🎨 Colori */
-  --color-primary: #3366ff;
-  --color-secondary: #ff6633;
-  --color-accent: #ffa500;
-  --color-text: #000000;
-  --color-bg: #ffffff;
-
-/* 🔤 Font */
-  --font-heading: 'Inter';
-  --font-heading-weight: 700;
-  --font-body: 'Inter';
-  --font-body-weight: 400;
-/* 📏 Dimensioni */
-  --h1-size: 36px;
-  --h2-size: 28px;
-  --h3-size: 22px;
-  --body-size: 16px;
-}
-
 * {
     box-sizing: border-box;
 }
@@ -90,10 +70,12 @@ img:hover {
 
 #editor {
     display: grid;
-    grid-template-columns: 230px 1fr;
+    grid-template-columns: 250px minmax(0, 1fr);
     height: 100vh;
+    overflow: hidden;
     cursor: pointer;
 }
+
 #widgets-panel {
     background: #222;
 }
@@ -123,10 +105,10 @@ display: none !important;
 
 /* CANVAS */
 .canvas-panel {
-    border: 0px;
-    width: 1240px;
-    padding:0 10px;
-    flex: 1;
+    border: 0;
+    width: auto;
+    min-width: 0;
+    padding: 0 10px;
     height: 100vh;
     overflow-y: auto;
     overflow-x: hidden;
@@ -776,25 +758,18 @@ body {
     overflow: hidden;
 }
 
-#editor {
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
-}
-
 #tabs {
-    width: 250px;
+    width: 100%;
+    min-width: 0;
     height: 100vh;
     overflow-y: auto;
     overflow-x: hidden;
-    flex-shrink: 0;
 }
 
 /* struttura     */
 .structure-section {
     display: flex;
     flex-direction: column;
-    gap: 10px;
     padding: 10px;
     border: 1px dashed #ddd;
     margin-bottom: 20px;
@@ -992,4 +967,61 @@ body {
 }
 .editor-topbar .top-action-btn:hover {
     background-color: #ff9eae;
+}
+/*  INSPECTOR CHIUSO  */
+#editor.inspector-closed {
+    grid-template-columns: 0 minmax(0, 1fr);
+}
+
+#editor.inspector-closed #tabs {
+    display: none;
+}
+/* ===================================
+   Apertura / chiusura Inspector
+   =================================== */
+
+#editor {
+    position: relative;
+}
+
+#toggle-inspector {
+    position: absolute;
+    top: 50%;
+    left: 250px;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    width: 24px;
+    height: 60px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e5e5e5;
+    border: 1px solid #aaa;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+}
+
+#toggle-inspector .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* Inspector chiuso */
+#editor.inspector-closed {
+    grid-template-columns: 0 minmax(0, 1fr);
+}
+
+#editor.inspector-closed .canvas-panel {
+    grid-column: 2;
+}
+
+#editor.inspector-closed #tabs {
+    display: none;
+}
+
+#editor.inspector-closed #toggle-inspector {
+    left: 12px;
 }

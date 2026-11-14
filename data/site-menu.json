@@ -46,5 +46,11 @@
         "type": "page",
         "target": "Slide",
         "level": 0
+    },
+    {
+        "title": "Curling",
+        "type": "page",
+        "target": "Curling",
+        "level": 0
     }
 ]

@@ -3,15 +3,15 @@
         "tema": null,
         "page": "test",
         "version": "2.0",
-        "updated_at": "2026-11-02T18:54:04+01:00"
+        "updated_at": "2026-11-14T16:46:54+01:00"
     },
     "global": {
         "colors": {
-            "primary": "#0a9413",
-            "secondary": "#51d661",
+            "primary": "#066a0d",
+            "secondary": "#4cc25a",
             "accent": "#ffa500",
             "text": "#222222",
-            "bg": "#88f19d"
+            "bg": "#a1f7b2"
         },
         "typography": {
             "heading": {
@@ -34,26 +34,79 @@
     },
     "sections": [
         {
-            "id": "sec-1793382423966-927",
+            "id": "sec-1794500494677-197",
             "background": "var(--color-bg)",
+            "height": "400",
             "padding": "0",
             "margin": "0",
             "columns": [
                 {
-                    "id": "col-1793382423966-596",
-                    "width": 50,
+                    "id": "col-1794500494677-435",
+                    "height": 450,
+                    "width": 25,
+                    "padding": 0,
+                    "margin": 0,
                     "widgets": [],
-                    "height": 500
+                    "backgroundType": "color",
+                    "gradientAngle": 0,
+                    "gradientType": "radial",
+                    "gradientColor1": "var(--color-bg)",
+                    "gradientColor2": "var(--color-primary)",
+                    "background": ""
+                },
+                {
+                    "id": "col-1794671136622-852",
+                    "height": 450,
+                    "width": 25,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": [],
+                    "backgroundType": "color",
+                    "gradientAngle": 0,
+                    "gradientType": "radial",
+                    "gradientColor1": "var(--color-bg)",
+                    "gradientColor2": "var(--color-primary)",
+                    "background": "var(--color-accent)"
+                },
+                {
+                    "id": "col-1794670792925-581",
+                    "height": 450,
+                    "width": 25,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": [],
+                    "backgroundType": "gradient",
+                    "gradientAngle": 0,
+                    "gradientType": "radial",
+                    "gradientColor1": "var(--color-primary)",
+                    "gradientColor2": "var(--color-bg)"
+                },
+                {
+                    "id": "col-1794671173504-291",
+                    "height": 450,
+                    "width": 25,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": [],
+                    "backgroundType": "gradient",
+                    "gradientAngle": 0,
+                    "gradientType": "linear",
+                    "gradientColor1": "var(--color-primary)",
+                    "gradientColor2": "var(--color-bg)"
                 }
             ],
-            "height": "450",
-            "backgroundImage": "assets\/galleries\/promozioni\/1000016167.jpg",
+            "backgroundImage": "",
             "backgroundGallery": "",
             "backgroundSection": "",
-            "backgroundType": "image"
+            "backgroundType": "empty",
+            "gradientColor1": "var(--color-primary)",
+            "gradientColor2": "var(--color-bg)",
+            "gradientAngle": "180",
+            "gradientType": "linear"
         }
     ],
-    "selectedType": null,
-    "selectedId": null,
-    "isDirty": true
+    "selectedType": "column",
+    "selectedId": "col-1794500494677-435",
+    "isDirty": true,
+    "openInspectorGroup": "stile"
 }

@@ -6,27 +6,6 @@ html {
     scroll-behavior: smooth;
 }
 
-:root {
-    /* 🎨 Colori */
-    --color-primary: #3366ff;
-    --color-secondary: #ff6633;
-    --color-accent: #ffa500;
-    --color-text: #000000;
-    --color-bg: #d5fafb;
-
-    /* 🔤 Font */
-    --font-heading: 'Inter';
-    --font-heading-weight: 700;
-    --font-body: 'Inter';
-    --font-body-weight: 400;
-
-    /* 📏 Dimensioni */
-    --h1-size: 36px;
-    --h2-size: 28px;
-    --h3-size: 22px;
-    --body-size: 16px;
-}
-
 body {
     margin: 0;
     font-family: var(--font-body);
@@ -57,11 +36,20 @@ h3 {
     font-size: var(--h3-size);
 }
 
+/* Elenchi HTML standard */
 ul {
-    display: flex;
-    list-style: disc;
-    padding: 0;
-    gap: 20px;
+    display: block;
+    list-style-type: disc;
+    padding-left: 30px;
+    margin: 1em 0;
+}
+
+/* Elenchi numerati */
+ol {
+    display: block;
+    list-style-type: decimal;
+    padding-left: 30px;
+    margin: 1em 0;
 }
 
 /*  WIDGET GALLERY  */
@@ -131,7 +119,6 @@ main {
 
 .page-columns {
     display: flex;
-    gap: 10px;
     align-items: stretch;
     display: flex;
 }

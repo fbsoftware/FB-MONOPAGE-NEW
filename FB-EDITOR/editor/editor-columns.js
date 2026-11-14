@@ -13,6 +13,11 @@ editor.columns = {
     padding: 0,
     margin: 0,
     background: "transparent",
+    backgroundType: "color",
+    gradientType: "linear",
+    gradientColor1: "#066a0d",
+    gradientColor2: "#a1f7b2",
+    gradientAngle: 135,
     customCss: "",
     customClass: ""
     },
@@ -40,11 +45,72 @@ editor.columns = {
         label: "Margin px",
         group: "stile"
       },
+        backgroundType: {
+            type: "select",
+            label: "Tipo sfondo",
+            group: "stile",
+            options: {
+                color: "Colore uniforme",
+                gradient: "Sfondo gradiente"
+            }
+        },
         background: {
         type: "color",
-        label: "Sfondo",
-        group: "stile"
-      },
+        label: "Colore sfondo",
+        group: "stile",
+        showWhen: {
+            field: "backgroundType",
+            values: ["color"]
+        }
+        },
+
+        gradientType: {
+            type: "select",
+            label: "Tipo gradiente",
+            group: "stile",
+            options: {
+                linear: "Lineare",
+                radial: "Radiale"
+            },
+            showWhen: {
+                field: "backgroundType",
+                values: ["gradient"]
+            }
+        },
+
+        gradientColor1: {
+            type: "color",
+            label: "Colore iniziale",
+            group: "stile",
+            showWhen: {
+                field: "backgroundType",
+                values: ["gradient"]
+            }
+        },
+
+        gradientColor2: {
+            type: "color",
+            label: "Colore finale",
+            group: "stile",
+            showWhen: {
+                field: "backgroundType",
+                values: ["gradient"]
+            }
+        },
+
+        gradientAngle: {
+            type: "number",
+            label: "Angolo gradiente (gradi)",
+            min: 0,
+            max: 360,
+            step: 5,
+            group: "stile",
+            showWhen: {
+                field: "backgroundType",
+                values: ["gradient"]
+            }
+        },
+
         customCss: {
         type:"textarea",
         label:"CSS personalizzato",
@@ -59,16 +125,29 @@ editor.columns = {
 
     render(column){
       const p = column;
+        let background = p.background || "transparent";
 
+        if (p.backgroundType === "gradient") {
+
+        const color1 = p.gradientColor1 || "#066a0d";
+        const color2 = p.gradientColor2 || "#a1f7b2";
+
+        if (p.gradientType === "radial") {
+            background = `radial-gradient(circle, ${color1}, ${color2})`;
+        } else {
+            const angle = p.gradientAngle ?? 135;
+            background = `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+        }
+}
       return `
       <div class="canvas-column ${p.customClass || ''}" 
            data-id="${column.id}"
-           style="width:${p.width ||100}%;
-                  height:${p.height ?? 450}px;
-                  padding:${p.padding ||20}px;
-                  margin:${p.margin || 0}px;
-                  background:${p.background ||'transparent'};
-                  ${p.customCss}">
+           style="width:${p.width ?? 50}%;
+                height:${p.height ?? 450}px;
+                padding:${p.padding ?? 0}px;
+                margin:${p.margin ?? 0}px;
+                background:${background};
+                ${p.customCss}">
       </div>
       `;
     }
@@ -164,6 +243,24 @@ editor.renderColumn = function(column){
         ? "selected"
         : "";
 
+    //=================================
+    // Sfondo colonna
+    //=================================
+    let background = column.background || "transparent";
+
+    if (column.backgroundType === "gradient") {
+
+        const color1 = column.gradientColor1 || "#066a0d";
+        const color2 = column.gradientColor2 || "#a1f7b2";
+
+        if (column.gradientType === "radial") {
+            background = `radial-gradient(circle, ${color1}, ${color2})`;
+        } else {
+            const angle = column.gradientAngle ?? 135;
+            background = `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+        }
+    }
+
     const $column = $("<div>")
         .addClass(`canvas-column ${selected}`)
         .attr("data-id", column.id)
@@ -171,7 +268,7 @@ editor.renderColumn = function(column){
         .css("height", (column.height ?? 450) + "px")
         .css("padding", (column.padding ?? 20) + "px")
         .css("margin", (column.margin ?? 0) + "px")
-        .css("background", column.background || "transparent")
+        .css("background", background)
         .css("flex-grow", 0)
         .css("flex-shrink", 0);
         // customCss
@@ -393,7 +490,14 @@ $(document).on("input change", "[data-column-field]", function(e){
 
     column[field] = value;
 
-    editor.state.isDirty = true;
+editor.state.isDirty = true;
 
-    editor.render();
+editor.render();
+
+// Aggiorna l'Inspector quando cambia il tipo di sfondo
+if (field === "backgroundType" && e.type === "change") {
+    editor.state.openInspectorGroup = "stile";
+    editor.renderColumnInspector(column);
+}
+
 });

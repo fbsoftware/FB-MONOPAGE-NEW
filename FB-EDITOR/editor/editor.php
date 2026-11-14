@@ -199,6 +199,19 @@ if ($global && isset($layoutData['section'])) {
 
 <div id="editor">
 
+<!--  bottone apri-chiudi inspector -->
+<button
+    id="toggle-inspector"
+    type="button"
+    title="Nascondi Inspector"
+    aria-label="Nascondi Inspector"
+    aria-expanded="true"
+    aria-controls="tabs"
+>
+    <span class="material-symbols-outlined">
+        chevron_left
+    </span>
+</button>
 <div id="tabs">
   <ul>
     <li><a href="#widgets-panel">
@@ -302,11 +315,6 @@ if ($global && isset($layoutData['section'])) {
                 <span class="material-symbols-outlined">publish</span>
                 Pubblica</button>
             </div> 
-            <div class="editor-topbar-action">
-                <button id="open-media-manager" class="top-action-btn">
-                    <span class="material-symbols-outlined">perm_media</span>
-                    Media</button>
-            </div>
             <div class="editor-topbar-action">
                 <button id="editor-exit" class="top-action-btn">
                     <span class="material-symbols-outlined">logout</span>
@@ -445,6 +453,22 @@ $(function(){
     $("#structure-panel").hide();
 });
  </script>
+ <script>
+document.getElementById("toggle-inspector")
+    .addEventListener("click", function () {
+
+        const editor = document.getElementById("editor");
+        const icon = this.querySelector(".material-symbols-outlined");
+
+        const closed = editor.classList.toggle("inspector-closed");
+
+        icon.textContent = closed ? "chevron_right" : "chevron_left";
+
+        this.title = closed ? "Mostra Inspector" : "Nascondi Inspector";
+        this.setAttribute("aria-label", this.title);
+        this.setAttribute("aria-expanded", String(!closed));
+    });
+</script>
 <script>
 window.APP_URL = <?= json_encode(APP_URL) ?>;
 </script>
@@ -452,6 +476,7 @@ window.APP_URL = <?= json_encode(APP_URL) ?>;
 <script src="editor-utils.js"></script>
 <script src="editor-sections.js"></script>
 <script src="editor-columns.js"></script>
+<script src="tinymce/js/tinymce/tinymce.min.js"></script><!-- TinyMCE - Editor HTML visuale -->
 <script src="editor-widgets.js"></script>
 <script src="editor-dragdrop.js"></script>
 <script src="editor-state.js"></script>

@@ -68,27 +68,85 @@ function renderWidgetHTML(array $widget): string
                 . nl2br(h($text))
                 . '</div>';
 
-        case 'header':
-            $text  = $props['text'] ?? '';
-            $level = $props['level'] ?? 'h2';
-            $align = $props['align'] ?? 'left';
-            $color = $props['color'] ?? 'primary';
-            $padding = isset($props['padding']) ? ((int)$props['padding'] . 'px') : '0px';
-            $margin = isset($props['margin']) ? ((int)$props['margin'] . 'px') : '0px';
-            $customCss = $props['customCss'] ?? '';
-            $customClass = $props['customClass'] ?? '';
+        
+case 'header':
 
-            $allowed = ['h1','h2','h3','h4','h5','h6'];
-            if (!in_array($level, $allowed, true)) {
-                $level = 'h2';
-            }
+    $text = $props['text'] ?? '';
+    $level = $props['level'] ?? 'h2';
+    $align = $props['align'] ?? 'left';
+    $color = $props['color'] ?? '#000000';
 
-            return '<div class="widget-header ' . h($customClass) . '" style="text-align:' . h($align) . ';
-                padding:' . h($padding) . ';
-                margin:' . h($margin) . ';
-                 ' . h($customCss) . '">'
-                . '<' . $level . ' style="color:' . h($color) . ';">' . h($text) . '</' . $level . '>'
-                . '</div>';
+    $padding = isset($props['padding'])
+        ? ((int)$props['padding'] . 'px')
+        : '0px';
+
+    $margin = isset($props['margin'])
+        ? ((int)$props['margin'] . 'px')
+        : '0px';
+
+    $customCss = $props['customCss'] ?? '';
+    $customClass = $props['customClass'] ?? '';
+
+    // TAG HTML
+    $allowedTags = ['h1', 'h2', 'h3'];
+
+    if (!in_array($level, $allowedTags, true)) {
+        $level = 'h2';
+    }
+
+    // FONT
+    $fontChoice = $props['fontFamily'] ?? 'global-heading';
+
+    if ($fontChoice === 'global-body') {
+        $fontFamily = 'var(--font-body)';
+    } elseif ($fontChoice === 'global-heading') {
+        $fontFamily = 'var(--font-heading)';
+    } else {
+        $family = preg_replace(
+            '/[^a-zA-Z0-9 ,_-]/',
+            '',
+            (string)$fontChoice
+        );
+
+        $fontFamily = "'" . $family . "'";
+    }
+
+    // PESO
+    $fontWeight = $fontChoice === 'global-body'
+        ? 'var(--font-weight-body)'
+        : 'var(--font-weight-heading)';
+
+    $weightChoice = (string)($props['fontWeight'] ?? 'global');
+
+    if (in_array($weightChoice, ['400', '600', '700'], true)) {
+        $fontWeight = $weightChoice;
+    }
+
+    // DIMENSIONE
+    $sizeChoice = $props['fontSize'] ?? 'global';
+
+    $allowedSizes = ['h1', 'h2', 'h3', 'body', 'small'];
+
+    $size = in_array($sizeChoice, $allowedSizes, true)
+        ? $sizeChoice
+        : $level;
+
+    $fontSize = 'var(--font-size-' . $size . ')';
+
+    return '<div class="widget-header ' . h($customClass) . '">'
+        . '<' . $level . ' style="
+            font-family:' . h($fontFamily) . ';
+            font-weight:' . h($fontWeight) . ';
+            font-size:' . h($fontSize) . ';
+            text-align:' . h($align) . ';
+            color:' . h($color) . ';
+            padding:' . h($padding) . ';
+            margin:' . h($margin) . ';
+            ' . h($customCss) . '
+        ">'
+        . h($text)
+        . '</' . $level . '>'
+        . '</div>';
 
         case 'button':
             $text  = $props['text'] ?? 'Bottone';
@@ -283,17 +341,139 @@ function renderWidgetHTML(array $widget): string
                             ' . h($lineaCss) . '">
                     </div>
             </div>';
-        case 'richtext':
-            $html = $props['html'] ?? '';
-            $padding = isset($props['padding']) ? ((int)$props['padding'] . 'px') : '0px';
-            $margin = isset($props['margin']) ? ((int)$props['margin'] . 'px') : '0px';
-            $customCss = $props['customCss'] ?? '';
 
-            return '<div class="widget-richtext" style="
-                padding:' . h($padding) . ';
-                margin:' . h($margin) . ';
+
+case 'separator':
+
+    $width = max(1, min(100, (float)($props['width'] ?? 100)));
+    $height = max(1, (float)($props['height'] ?? 2));
+
+    $padding = (float)($props['padding'] ?? 0);
+    $margin = (float)($props['margin'] ?? 10);
+
+    // COLORE
+    $colorMap = [
+        'global-text'      => 'var(--color-text)',
+        'global-primary'   => 'var(--color-primary)',
+        'global-secondary' => 'var(--color-secondary)',
+        'global-accent'    => 'var(--color-accent)'
+    ];
+
+    $colorChoice = $props['color'] ?? 'global-text';
+
+    if ($colorChoice === 'custom') {
+        $customColor = $props['customColor'] ?? '#222222';
+
+        $color = preg_match('/^#[0-9a-fA-F]{6}$/', $customColor)
+            ? $customColor
+            : '#222222';
+    } else {
+        $color = $colorMap[$colorChoice] ?? 'var(--color-text)';
+    }
+
+    $customCss = $props['customCss'] ?? '';
+    $customClass = $props['customClass'] ?? '';
+
+    return '
+        <div class="widget-separator ' . h($customClass) . '"
+             style="
+                width:100%;
+                box-sizing:border-box;
+                padding:' . $padding . 'px;
+                margin:' . $margin . 'px 0;
                 ' . h($customCss) . '
-            ">' . $html . '</div>';        
+             ">
+            <div style="
+                width:' . $width . '%;
+                height:' . $height . 'px;
+                background-color:' . h($color) . ';
+                margin:0 auto;
+            "></div>
+        </div>';
+
+
+        case 'richtext':
+
+    $html = $props['html'] ?? '';
+
+    $padding = isset($props['padding'])
+        ? ((int)$props['padding'] . 'px')
+        : '0px';
+
+    $margin = isset($props['margin'])
+        ? ((int)$props['margin'] . 'px')
+        : '0px';
+
+    $customCss = $props['customCss'] ?? '';
+    $customClass = $props['customClass'] ?? '';
+
+    // FONT
+    $fontChoice = $props['fontFamily'] ?? 'global-body';
+
+    if ($fontChoice === 'global-heading') {
+        $fontFamily = 'var(--font-heading)';
+    } elseif ($fontChoice === 'global-body') {
+        $fontFamily = 'var(--font-body)';
+    } else {
+        $fontFamily = "'" .
+            str_replace("'", "", $fontChoice) .
+            "'";
+    }
+
+    // PESO
+    $fontWeight = $fontChoice === 'global-heading'
+        ? 'var(--font-weight-heading)'
+        : 'var(--font-weight-body)';
+
+    $weightChoice = (string)($props['fontWeight'] ?? 'global');
+
+    if (in_array($weightChoice, ['400', '600', '700'], true)) {
+        $fontWeight = $weightChoice;
+    }
+
+    // DIMENSIONE
+    $sizeChoice = $props['fontSize'] ?? 'body';
+
+    $allowedSizes = ['h1', 'h2', 'h3', 'body', 'small'];
+
+    if (!in_array($sizeChoice, $allowedSizes, true)) {
+        $sizeChoice = 'body';
+    }
+
+    $fontSize = 'var(--font-size-' . $sizeChoice . ')';
+
+    // COLORE TESTO
+    $colorMap = [
+        'global-text'      => 'var(--color-text)',
+        'global-primary'   => 'var(--color-primary)',
+        'global-secondary' => 'var(--color-secondary)',
+        'global-accent'    => 'var(--color-accent)'
+    ];
+
+    $colorChoice = $props['color'] ?? 'global-text';
+
+    if ($colorChoice === 'custom') {
+        $customColor = $props['customColor'] ?? '#222222';
+
+        $color = preg_match('/^#[0-9a-fA-F]{6}$/', $customColor)
+            ? $customColor
+            : '#222222';
+    } else {
+        $color = $colorMap[$colorChoice] ?? 'var(--color-text)';
+    }
+
+    return '<div class="widget-richtext ' .
+        h($customClass) .
+        '" style="
+            font-family:' . h($fontFamily) . ';
+            font-weight:' . h($fontWeight) . ';
+            font-size:' . h($fontSize) . ';
+            color:' . h($color) . ';
+            padding:' . h($padding) . ';
+            margin:' . h($margin) . ';
+            ' . h($customCss) . '
+        ">' . $html . '</div>';
+       
         case 'navbar':
             return renderNavbarWidgetHTML($widget);   
         case 'gallery':
@@ -831,6 +1011,27 @@ function renderColumnHTML(array $column): string
     $padding   = isset($column['padding']) ? ((int)$column['padding'] . 'px') : '0px';
     $margin    = isset($column['margin']) ? ((int)$column['margin'] . 'px') : '0px';
     $background = $column['background'] ?? ($column['sfondoColor'] ?? 'transparent');
+
+    //=================================
+    // Sfondo gradiente colonna
+    //=================================
+    if (($column['backgroundType'] ?? 'color') === 'gradient') {
+
+        $color1 = $column['gradientColor1'] ?? '#066a0d';
+        $color2 = $column['gradientColor2'] ?? '#a1f7b2';
+
+        if (($column['gradientType'] ?? 'linear') === 'radial') {
+
+            $background = "radial-gradient(circle, {$color1}, {$color2})";
+
+        } else {
+
+            $angle = (float)($column['gradientAngle'] ?? 135);
+
+            $background = "linear-gradient({$angle}deg, {$color1}, {$color2})";
+        }
+    }
+
     $customCss = $column['customCss'] ?? '';
     $customClass = $column['customClass'] ?? '';
 
@@ -935,6 +1136,29 @@ if (
     $anchor = $section['anchor'] ?? '';
     $bgStyle = '';
 
+//=================================
+// Sfondo gradiente sezione
+//=================================
+if ($backgroundType === 'gradient') {
+
+    $color1 = $section['gradientColor1'] ?? '#066a0d';
+    $color2 = $section['gradientColor2'] ?? '#a1f7b2';
+    $gradientType = $section['gradientType'] ?? 'linear';
+
+    if ($gradientType === 'radial') {
+
+        $gradient = "radial-gradient(circle, {$color1}, {$color2})";
+
+    } else {
+
+        $angle = (float)($section['gradientAngle'] ?? 135);
+
+        $gradient = "linear-gradient({$angle}deg, {$color1}, {$color2})";
+    }
+
+    $bgStyle .= 'background-image:' . h($gradient) . ';';
+}
+
 $sliderImages = [];
 
 if ($backgroundType === 'gallery' && $backgroundGallery !== '') {
@@ -979,7 +1203,7 @@ if ($backgroundType === 'gallery' && $backgroundGallery !== '') {
         overflow:hidden;
     ";
 
-    if ($backgroundImage) {
+    if ($backgroundType === 'image' && $backgroundImage) {
         $bgStyle .= "
             background-image:url('" . h($backgroundImage) . "');
             background-size:cover;
@@ -1151,7 +1375,7 @@ if (
     ';
 }
 
-if($backgroundImage){
+if ($backgroundType === 'image' && $backgroundImage) {
 
     $html .= '<div class="section-overlay" style="
         position:absolute;

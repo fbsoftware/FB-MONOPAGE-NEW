@@ -11,6 +11,10 @@ editor.sections = {
             anchor: "",
             background: "transparent",
             backgroundType: "empty",
+            gradientType: "linear",
+            gradientColor1: "#066a0d",
+            gradientColor2: "#a1f7b2",
+            gradientAngle: 135,
             backgroundImage: "",
             backgroundSlider: "",
             backgroundSection: "",
@@ -37,6 +41,7 @@ editor.sections = {
                 group: "stile",
                 options: {
                     empty: "Sfondo vuoto",
+                    gradient: "Sfondo gradiente",
                     image: "Sfondo immagine overlay",
                     gallery: "Sfondo gallery overlay",
                     section: "Sfondo sezione overlay"
@@ -58,7 +63,53 @@ editor.sections = {
             label:"Colore", 
             group:"stile" 
             },
-          
+
+            gradientType: {
+                type: "select",
+                label: "Tipo gradiente",
+                group: "stile",
+                options: {
+                    linear: "Lineare",
+                    radial: "Radiale"
+                },
+                showWhen: {
+                    field: "backgroundType",
+                    values: ["gradient"]
+                }
+            },
+
+            gradientColor1: {
+                type: "color",
+                label: "Colore iniziale",
+                group: "stile",
+                showWhen: {
+                    field: "backgroundType",
+                    values: ["gradient"]
+                }
+            },
+
+            gradientColor2: {
+                type: "color",
+                label: "Colore finale",
+                group: "stile",
+                showWhen: {
+                    field: "backgroundType",
+                    values: ["gradient"]
+                }
+            },
+
+            gradientAngle: {
+                type: "number",
+                label: "Angolo gradiente (gradi)",
+                min: 0,
+                max: 360,
+                step: 5,
+                group: "stile",
+                showWhen: {
+                    field: "backgroundType",
+                    values: ["gradient"]
+                }
+            },
 
             padding: {
                 type: "number",
@@ -84,15 +135,6 @@ editor.sections = {
                 group: "avanzate"
             },
 
-            backgroundSlider: {
-                type: "text",
-                label: "Cartella gallery",
-                group: "immagini",
-                showWhen: {
-                    field: "backgroundType",
-                    values: ["section"]
-                }
-            },
 
             backgroundGallery: {
                 type: "galleryFolderSelect",
@@ -339,6 +381,27 @@ editor.renderSection = function(section, allowSlider = true){
     const bgImage = section.backgroundImage
         ? `url('${editor.resolveAssetUrl(section.backgroundImage)}')`
         : "none";
+//=================================
+// Sfondo gradiente sezione
+//=================================
+let sectionGradient = "";
+
+if (section.backgroundType === "gradient") {
+
+    const color1 = section.gradientColor1 || "#066a0d";
+    const color2 = section.gradientColor2 || "#a1f7b2";
+
+    if (section.gradientType === "radial") {
+
+        sectionGradient = `radial-gradient(circle, ${color1}, ${color2})`;
+
+    } else {
+
+        const angle = section.gradientAngle ?? 135;
+
+        sectionGradient = `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+    }
+}
 
     const $section = $("<div id='" + section.anchor + "'>")
         .addClass(`canvas-section ${selected}`)
@@ -346,7 +409,11 @@ editor.renderSection = function(section, allowSlider = true){
         .css("background-color", section.background || "transparent")
         .css("padding", (section.padding ?? 20) + "px")
         .css("margin", (section.margin ?? 20) + "px")
-        .css("background-image", bgImage)
+        .css("background-image",
+                section.backgroundType === "gradient"
+                    ? sectionGradient
+                    : bgImage
+            )
         .css("background-size", "cover")
         .css("background-position", "center")
         .css("position", "relative")
@@ -790,6 +857,8 @@ editor.createSection = function(){
                 id: editor.utils.uuid("col"),
                 height: 450,
                 width: 50,
+                padding: 0,
+                margin: 0,
                 widgets: []
             }
         ]

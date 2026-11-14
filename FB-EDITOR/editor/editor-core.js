@@ -7,6 +7,7 @@ var editor = editor || {};
     editor.inspectorGroups = {
     contenuto: "Contenuto",
     stile: "Stile",
+    tipografia: "Tipografia",
     avanzate: "Avanzate",
     immagini: "Immagini",
     overlay: "Overlay"
@@ -15,6 +16,7 @@ var editor = editor || {};
 editor.inspectorGroupOrder = [
     "contenuto",
     "stile",
+    "tipografia",
     "immagini",
     "overlay",
     "avanzate"
@@ -122,38 +124,93 @@ editor.loadSectionFolders = function(){
     return appUrl + "/" + path.replace(/^\/+/, "");
 };
 
+
 //=================================
 // Applica CSS variables globali
 //=================================
-editor.applyGlobalCssVariables = function(config){
+editor.applyGlobalCssVariables = function(config) {
 
-    if(!config || !config.colors) return;
+    if (!config) return;
 
     const root = document.documentElement;
 
+    // COLORI
+    const colors = config.colors || {};
+
     root.style.setProperty(
         "--color-primary",
-        config.colors.primary || "#3366ff"
+        colors.primary || "#3366ff"
     );
 
     root.style.setProperty(
         "--color-secondary",
-        config.colors.secondary || "#ff6633"
+        colors.secondary || "#ff6633"
     );
 
     root.style.setProperty(
         "--color-accent",
-        config.colors.accent || "#ffa500"
+        colors.accent || "#ffa500"
     );
 
     root.style.setProperty(
         "--color-text",
-        config.colors.text || "#222222"
+        colors.text || "#222222"
     );
 
     root.style.setProperty(
         "--color-bg",
-        config.colors.bg || "#ffffff"
+        colors.bg || "#ffffff"
+    );
+
+    // TIPOGRAFIA
+    const typography = config.typography || {};
+    const heading = typography.heading || {};
+    const body = typography.body || {};
+    const sizes = typography.sizes || {};
+
+    root.style.setProperty(
+        "--font-heading",
+        heading.fontFamily || "Arial"
+    );
+
+    root.style.setProperty(
+        "--font-body",
+        body.fontFamily || "Arial"
+    );
+
+    root.style.setProperty(
+        "--font-weight-heading",
+        heading.weight ?? 400
+    );
+
+    root.style.setProperty(
+        "--font-weight-body",
+        body.weight ?? 400
+    );
+
+    root.style.setProperty(
+        "--font-size-h1",
+        (sizes.h1 ?? 48) + "px"
+    );
+
+    root.style.setProperty(
+        "--font-size-h2",
+        (sizes.h2 ?? 36) + "px"
+    );
+
+    root.style.setProperty(
+        "--font-size-h3",
+        (sizes.h3 ?? 28) + "px"
+    );
+
+    root.style.setProperty(
+        "--font-size-body",
+        (sizes.body ?? 16) + "px"
+    );
+
+    root.style.setProperty(
+        "--font-size-small",
+        (sizes.small ?? 14) + "px"
     );
 };
 
@@ -414,7 +471,10 @@ $(document).on("click", ".add-column", function(e){
 
     section.columns.push({
         id: editor.utils.uuid("col"),
-        width: 50  , 
+        width: 50,
+        height: 450,
+        padding: 0,
+        margin: 0,
         widgets: []
     });
 

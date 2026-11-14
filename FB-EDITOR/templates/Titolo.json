@@ -1,55 +1,72 @@
 {
     "type": "section",
     "name": "Titolo",
-    "created_at": "2026-10-05T14:19:06+02:00",
+    "created_at": "2026-11-09T19:08:48+01:00",
     "section": {
-        "id": "sec-1790608623566-948",
-        "background": "var(--color-primary)",
-        "padding": "",
-        "margin": "",
+        "id": "sec-1794155071809-76",
+        "background": "#ffffff",
+        "height": "100",
+        "padding": "0",
+        "margin": "0",
         "columns": [
             {
-                "id": "col-1790608623566-504",
-                "width": 50,
+                "id": "col-1794155071809-107",
+                "height": 100,
+                "width": 30,
                 "widgets": [
                     {
-                        "id": "w1790873837959_1",
+                        "id": "w1794154330557_1",
                         "type": "header",
                         "props": {
-                            "text": "Promo",
+                            "text": "CURLING",
                             "level": "h2",
                             "align": "center",
                             "color": "var(--color-bg)",
-                            "padding": "20",
+                            "padding": 20,
                             "margin": 0,
                             "customCss": "",
                             "customClass": ""
                         }
                     }
                 ],
-                "height": 104
+                "background": "var(--color-primary)"
             },
             {
-                "id": "col-1791132779120-612",
-                "width": 100,
+                "id": "col-1794155130103-278",
+                "width": 70,
                 "widgets": [
                     {
-                        "id": "w1790873840115_2",
-                        "type": "text",
+                        "id": "w1794154463726_3",
+                        "type": "header",
                         "props": {
-                            "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
+                            "text": "Il curling",
+                            "level": "h2",
                             "align": "left",
-                            "color": "var(--color-bg)",
-                            "padding": "20",
+                            "color": "var(--color-primary)",
+                            "padding": "0",
+                            "margin": 0,
+                            "customCss": "\n",
+                            "customClass": ""
+                        }
+                    },
+                    {
+                        "id": "w1794154436280_2",
+                        "type": "richtext",
+                        "props": {
+                            "html": "<p>Sport invernali<\/p>",
+                            "padding": 0,
                             "margin": 0,
                             "customCss": "",
                             "customClass": ""
                         }
                     }
                 ],
-                "height": 102
+                "background": "var(--color-secondary)",
+                "customCss": "\n",
+                "padding": 20,
+                "height": 100
             }
         ],
-        "height": "108"
+        "customCss": "gap:0px;\n"
     }
 }
