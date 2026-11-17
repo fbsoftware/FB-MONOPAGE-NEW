@@ -1,0 +1,33 @@
+{
+    "software": {
+        "name": "FB-EDITOR",
+        "version": "2.0.0",
+        "modified_at": "2026-11-16",
+        "released_at": null,
+        "status": "development"
+    },
+    "colors": {
+        "primary": "#066a0d",
+        "secondary": "#4cc25a",
+        "accent": "#ffa500",
+        "text": "#222222",
+        "bg": "#a1f7b2"
+    },
+    "typography": {
+        "heading": {
+            "fontFamily": "Inter",
+            "weight": 400
+        },
+        "body": {
+            "fontFamily": "Inter",
+            "weight": 400
+        },
+        "sizes": {
+            "h1": 48,
+            "h2": 36,
+            "h3": 28,
+            "body": 16,
+            "small": 14
+        }
+    }
+}

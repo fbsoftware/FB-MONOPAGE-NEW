@@ -3,14 +3,14 @@
         "tema": null,
         "page": "test",
         "version": "2.0",
-        "updated_at": "2026-11-14T16:46:54+01:00"
+        "updated_at": "2026-11-14T17:14:56+01:00"
     },
     "global": {
         "colors": {
             "primary": "#066a0d",
             "secondary": "#4cc25a",
             "accent": "#ffa500",
-            "text": "#222222",
+            "text": "#ff0000",
             "bg": "#a1f7b2"
         },
         "typography": {

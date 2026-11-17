@@ -45,5 +45,26 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         });
+    //=========================================
+    // APERTURA / CHIUSURA SOTTOMENU ASPETTO
+    //=========================================
 
+    const appearanceGroup =
+        document.querySelector(".admin-menu-group");
+
+    if (appearanceGroup) {
+
+        const appearanceButton =
+            appearanceGroup.querySelector(".admin-menu-item");
+
+        if (appearanceButton) {
+
+            appearanceButton.addEventListener("click", function () {
+
+                appearanceGroup.classList.toggle("open");
+
+            });
+
+        }
+    }
 });

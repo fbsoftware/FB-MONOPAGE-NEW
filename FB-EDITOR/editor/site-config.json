@@ -1,4 +1,11 @@
 {
+    "software": {
+        "name": "FB-EDITOR",
+        "version": "2.0.0",
+        "modified_at": "2026-11-16",
+        "released_at": "2026-11-16",
+        "status": "released"
+    },
     "colors": {
         "primary": "#066a0d",
         "secondary": "#4cc25a",
@@ -8,8 +15,8 @@
     },
     "typography": {
         "heading": {
-            "fontFamily": "Inter",
-            "weight": 400
+            "fontFamily": "Roboto",
+            "weight": 600
         },
         "body": {
             "fontFamily": "Inter",

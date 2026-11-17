@@ -1,7 +1,5 @@
 <?php
-
 require_once dirname(__DIR__) . '/FB-EDITOR/config/app.php';
-
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -37,7 +35,7 @@ require_once dirname(__DIR__) . '/FB-EDITOR/config/app.php';
         <nav class="admin-menu">
 
 <!-- dashboard -------------------------------------------------->
-            <a href="#" class="admin-menu-item active">
+            <a href="#" class="admin-menu-item active" data-view="dashboard">
 
                 <span class="material-symbols-outlined">
                     dashboard
@@ -129,17 +127,12 @@ require_once dirname(__DIR__) . '/FB-EDITOR/config/app.php';
     </aside>
 
 
-    <!-- CONTENUTO -->
-    <main class="admin-content" id="admin-content">
+<!-- CONTENUTO -->
+<main class="admin-content" id="admin-content">
 
-        <h1>Bacheca</h1>
+    <?php require __DIR__ . '/views/dashboard.php'; ?>
 
-        <p>
-            Benvenuto in FB-ADMIN.
-        </p>
-            <img src="<?= APP_URL ?>/FB-ADMIN/assets/images/logo.png" alt="logo" class="admin-logo-image">
-
-    </main>
+</main>
 
 </div>
 <script> window.APP_URL = <?= json_encode(APP_URL) ?>;</script>

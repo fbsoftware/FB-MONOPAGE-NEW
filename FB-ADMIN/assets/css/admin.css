@@ -614,3 +614,79 @@ body {
     opacity: 0.5;
     cursor: not-allowed;
 }
+/* =====================================
+   Pulsanti generali FB-ADMIN
+===================================== */
+
+.admin-content button:not(.admin-media-item) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    background-color: #4cc25a;
+    color: #222222;
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.admin-content button:hover {
+    background-color: #066a0d;
+    color: #ffffff;
+}
+
+.admin-content button .material-symbols-outlined {
+    font-size: 20px;
+}
+/* Pulsante salvataggio configurazione */
+#saveSiteConfig {
+    justify-self: start;
+    width: fit-content;
+}
+/* Informazioni versione FB-EDITOR */
+#config-software-info {
+    grid-column: 1 / -1;
+    padding: 10px 0 20px;
+    line-height: 1.8;
+}
+#registerSoftwareModification {
+    justify-self: start;
+    width: fit-content;
+}
+#releaseSoftwareVersion {
+    justify-self: start;
+    width: fit-content;
+}
+/* Pulsanti disabilitati nella configurazione software */
+
+#registerSoftwareModification:disabled,
+#releaseSoftwareVersion:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+/* Sottomenu laterale richiudibile */
+
+.admin-menu-group .admin-submenu-item {
+    display: none;
+}
+
+.admin-menu-group.open .admin-submenu-item {
+    display: flex;
+}
+
+.admin-menu-group > .admin-menu-item {
+    user-select: none;
+}
+/* Pagine già presenti nel menu */
+
+.menu-add-page:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

@@ -4,9 +4,43 @@
 <h1>Configurazione</h1>
 
 <div id="configuration-content" class="configuration-form">
-<div class="config-section-title">
-    Colori globali
+
+    <!-- VERSIONE SOFTWARE -->
+    <div class="config-section-title">
+        Software
+    </div>
+
+    <div id="config-software-info"></div>
+        <button type="button" id="registerSoftwareModification">
+            <span class="material-symbols-outlined">edit_calendar</span>
+            Registra modifica
+    </button>
+    <div class="software-version-controls">
+    <label for="softwareVersionInput">Versione:</label>
+
+    <input
+        type="text"
+        id="softwareVersionInput"
+        placeholder="2.0.0"
+        pattern="[0-9]+\.[0-9]+\.[0-9]+"
+    >
+
+    <button type="button" id="updateSoftwareVersion">
+        <span class="material-symbols-outlined">upgrade</span>
+        Aggiorna versione
+    </button>
+
+    <button type="button" id="releaseSoftwareVersion">
+        <span class="material-symbols-outlined">new_releases</span>
+        Rilascia versione
+</button>
+
 </div>
+
+    <!-- COLORI GLOBALI -->
+    <div class="config-section-title">
+        Colori globali
+    </div>
     <label for="config-color-primary">Colore primario:</label>
     <input id="config-color-primary" type="color">
 
@@ -74,7 +108,10 @@
     <input id="config-font-small" type="number">
 
     <br><br>
-<button id="saveSiteConfig">Salva config</button>
+<button type="button" id="saveSiteConfig">
+    <span class="material-symbols-outlined">save</span>
+    Salva configurazione
+</button>
 
 <div id="siteConfigStatus"></div>
 

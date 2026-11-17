@@ -24,7 +24,49 @@ async function loadConfiguration() {
             "CONFIGURAZIONE CARICATA:",
             config
         );
+        //=================================
+        // VERSIONE SOFTWARE
+        //=================================
 
+        const software = config.software || {};
+        // Descrizione leggibile dello stato software
+        const softwareStatus =
+            software.status === "released"
+                ? "Rilasciata"
+                : software.status === "development"
+                    ? "In sviluppo"
+                    : (software.status ?? "N/D");
+
+        const softwareInfo =
+            document.querySelector("#config-software-info");
+        //=================================
+        // STATO PULSANTI SOFTWARE
+        //=================================
+
+        const isReleased = software.status === "released";
+
+        const modificationButton =
+            document.querySelector("#registerSoftwareModification");
+
+        const releaseButton =
+            document.querySelector("#releaseSoftwareVersion");
+
+        if (modificationButton) {
+            modificationButton.disabled = isReleased;
+        }
+
+        if (releaseButton) {
+            releaseButton.disabled = isReleased;
+        }
+        if (softwareInfo) {
+
+            softwareInfo.textContent =
+                "Versione: " + (software.version ?? "N/D") +
+                " | Ultima modifica: " + (software.modified_at ?? "N/D") +
+                " | Rilascio: " + (software.released_at ?? "Non ancora rilasciata") +
+                " | Stato: " + softwareStatus;
+
+        }
         //=================================
         // COLORI
         //=================================
@@ -88,7 +130,10 @@ async function loadConfiguration() {
 
         // Bind salvataggio
         bindConfigurationSave();
-
+        bindSoftwareModification();
+        bindSoftwareVersionUpdate();
+        bindSoftwareRelease();
+        
     } catch(error) {
 
         console.error(
@@ -289,6 +334,196 @@ function bindConfigurationSave() {
                 "Errore salvataggio configurazione: " +
                 error.message
             );
+        }
+    };
+}
+//===========================================
+// REGISTRA MODIFICA SOFTWARE
+//===========================================
+
+function bindSoftwareModification() {
+
+    const button = document.querySelector(
+        "#registerSoftwareModification"
+    );
+
+    if (!button) return;
+
+    button.onclick = async function() {
+
+        if (!confirm("Registrare una modifica a FB-EDITOR?")) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                window.APP_URL +
+                "/FB-EDITOR/editor/save-software-version.php",
+                {
+                    method: "POST"
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.ok) {
+                throw new Error(
+                    result.error || "Registrazione non riuscita"
+                );
+            }
+
+            // Ricarica i dati aggiornati
+            await loadConfiguration();
+
+            alert(
+                "Modifica registrata: " +
+                result.modified_at
+            );
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(
+                "Errore registrazione modifica: " +
+                error.message
+            );
+        }
+    };
+}
+
+ //===========================================
+ // AGGIORNA VERSIONE SOFTWARE
+ //===========================================
+
+function bindSoftwareVersionUpdate() {
+
+    const button = document.querySelector(
+        "#updateSoftwareVersion"
+    );
+
+    const input = document.querySelector(
+        "#softwareVersionInput"
+    );
+
+    if (!button || !input) return;
+
+    button.onclick = async function() {
+
+        const newVersion = input.value.trim();
+
+        if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(newVersion)) {
+            alert("Inserire una versione nel formato MAJOR.MINOR.PATCH (es. 2.0.1)");
+            return;
+        }
+
+        if (!confirm("Aggiornare FB-EDITOR alla versione " + newVersion + "?")) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                window.APP_URL +
+                "/FB-EDITOR/editor/save-software-version.php",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        action: "version",
+                        version: newVersion
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.ok) {
+                throw new Error(
+                    result.error || "Aggiornamento non riuscito"
+                );
+            }
+
+            await loadConfiguration();
+
+            alert(
+                "Versione aggiornata a " +
+                result.software.version
+            );
+
+        } catch (error) {
+
+            console.error(error);
+            alert("Errore: " + error.message);
+        }
+    };
+}
+//===========================================
+// RILASCIO VERSIONE SOFTWARE
+//===========================================
+
+function bindSoftwareRelease() {
+
+    const button = document.querySelector(
+        "#releaseSoftwareVersion"
+    );
+
+    if (!button) return;
+
+    button.onclick = async function() {
+
+        const version = document.querySelector(
+            "#softwareVersionInput"
+        )?.value.trim();
+
+        if (!confirm(
+            "Confermi il rilascio della versione " +
+            version +
+            " di FB-EDITOR?"
+        )) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                window.APP_URL +
+                "/FB-EDITOR/editor/save-software-version.php",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        action: "release"
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.ok) {
+                throw new Error(
+                    result.error || "Rilascio non riuscito"
+                );
+            }
+
+            await loadConfiguration();
+
+            alert(
+                "Versione " +
+                result.software.version +
+                " rilasciata il " +
+                result.software.released_at
+            );
+
+        } catch (error) {
+
+            console.error(error);
+            alert("Errore rilascio: " + error.message);
         }
     };
 }
