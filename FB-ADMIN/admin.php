@@ -18,7 +18,8 @@ require_once dirname(__DIR__) . '/FB-EDITOR/config/app.php';
 
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
           rel="stylesheet">
-
+    <link rel="stylesheet"
+        href="<?= APP_URL ?>/FB-ADMIN/assets/css/enumerati.css">
 </head>
 
 <body>
@@ -52,7 +53,13 @@ require_once dirname(__DIR__) . '/FB-EDITOR/config/app.php';
     </span>
     Media
 </a>
-
+<!-- enumerati -------------------------------------------- -->
+            <a href="#" class="admin-menu-item" data-view="enumerati">
+                <span class="material-symbols-outlined">
+                    list_alt
+                </span>
+                Enumerati
+            </a>
 <!-- pages -------------------------------------------------->
 <a href="#" class="admin-menu-item" data-view="pages">
 
@@ -112,6 +119,7 @@ require_once dirname(__DIR__) . '/FB-EDITOR/config/app.php';
 
             </div>
 
+
 <!-- settings -------------------------------------------------- -->
             <a href="#" class="admin-menu-item" data-view="configuration">
 
@@ -122,6 +130,8 @@ require_once dirname(__DIR__) . '/FB-EDITOR/config/app.php';
                 Configurazione
 
             </a>
+
+
         </nav>
 
     </aside>
@@ -144,5 +154,7 @@ require_once dirname(__DIR__) . '/FB-EDITOR/config/app.php';
 <script src="<?= APP_URL ?>/FB-ADMIN/assets/js/configuration.js"></script>
 <script src="<?= APP_URL ?>/FB-ADMIN/assets/js/menu.js"></script>
 <script src="<?= APP_URL ?>/FB-ADMIN/assets/js/media.js"></script>
+<script src="<?= APP_URL ?>/FB-ADMIN/assets/js/enumerati.js"></script>
+
 </body>
 </html>

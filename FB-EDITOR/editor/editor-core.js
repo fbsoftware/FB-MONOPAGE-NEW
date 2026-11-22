@@ -132,7 +132,8 @@ editor.applyGlobalCssVariables = function(config) {
 
     if (!config) return;
 
-    const root = document.documentElement;
+    const root = document.querySelector("#canvas");
+        if (!root) return;
 
     // COLORI
     const colors = config.colors || {};

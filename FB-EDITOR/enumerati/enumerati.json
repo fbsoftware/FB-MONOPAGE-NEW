@@ -1,0 +1,117 @@
+{
+    "lastId": 14,
+    "records": [
+        {
+            "xid": 1,
+            "xstat": " ",
+            "xprog": 10,
+            "xtipo": "stato",
+            "xcod": "V",
+            "xdes": "Attivo"
+        },
+        {
+            "xid": 2,
+            "xstat": "",
+            "xprog": 20,
+            "xtipo": "stato",
+            "xcod": "A",
+            "xdes": "Annullato"
+        },
+        {
+            "xid": 3,
+            "xstat": "",
+            "xprog": 30,
+            "xtipo": "stato",
+            "xcod": "S",
+            "xdes": "Sospeso"
+        },
+        {
+            "xid": 4,
+            "xstat": " ",
+            "xprog": 0,
+            "xtipo": "htag",
+            "xcod": "*",
+            "xdes": "Tag HTML dei titoli"
+        },
+        {
+            "xid": 5,
+            "xstat": " ",
+            "xprog": 20,
+            "xtipo": "htag",
+            "xcod": "h2",
+            "xdes": "H2"
+        },
+        {
+            "xid": 6,
+            "xstat": " ",
+            "xprog": 10,
+            "xtipo": "htag",
+            "xcod": "h1",
+            "xdes": "H1"
+        },
+        {
+            "xid": 7,
+            "xstat": " ",
+            "xprog": 30,
+            "xtipo": "htag",
+            "xcod": "h3",
+            "xdes": "H3"
+        },
+        {
+            "xid": 8,
+            "xstat": " ",
+            "xprog": 0,
+            "xtipo": "stato",
+            "xcod": "*",
+            "xdes": "Stato del record"
+        },
+        {
+            "xid": 9,
+            "xstat": " ",
+            "xprog": 40,
+            "xtipo": "htag",
+            "xcod": "h4",
+            "xdes": "H4"
+        },
+        {
+            "xid": 10,
+            "xstat": " ",
+            "xprog": 0,
+            "xtipo": "allineamento",
+            "xcod": "*",
+            "xdes": "Allineamento del testo"
+        },
+        {
+            "xid": 11,
+            "xstat": " ",
+            "xprog": 10,
+            "xtipo": "allineamento",
+            "xcod": "left",
+            "xdes": "Sinistra"
+        },
+        {
+            "xid": 12,
+            "xstat": " ",
+            "xprog": 20,
+            "xtipo": "allineamento",
+            "xcod": "right",
+            "xdes": "Destra"
+        },
+        {
+            "xid": 13,
+            "xstat": " ",
+            "xprog": 30,
+            "xtipo": "allineamento",
+            "xcod": "center",
+            "xdes": "Centro"
+        },
+        {
+            "xid": 14,
+            "xstat": " ",
+            "xprog": 40,
+            "xtipo": "allineamento",
+            "xcod": "justify",
+            "xdes": "Giustificato"
+        }
+    ]
+}

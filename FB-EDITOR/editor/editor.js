@@ -1,6 +1,35 @@
 var editor = editor || {};
 
-editor.init = function () {
+editor.loadEnumerati = async function () {
+    try {
+        const response = await fetch(
+            `${window.FB_APP.appUrl}/FB-EDITOR/api/enumerati-list.php`
+        );
+
+        if (!response.ok) {
+            throw new Error("Errore HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !Array.isArray(data.records)) {
+            throw new Error("Risposta enumerati non valida");
+        }
+
+        editor.enumerati = data.records;
+
+        console.log(
+            "Enumerati caricati:",
+            editor.enumerati.length
+        );
+
+    } catch (error) {
+        editor.enumerati = [];
+        console.error("Errore caricamento enumerati:", error);
+    }
+};
+
+editor.init = async function () {
 
     try {
         editor.renderWidgetPalette();
@@ -39,8 +68,15 @@ editor.init = function () {
 
     editor.state.meta.updated_at = new Date().toISOString();
 
+    // Caricamento enumerati prima del rendering
+    if (typeof editor.loadEnumerati === "function") {
+        await editor.loadEnumerati();
+    } else {
+        console.warn("loadEnumerati non disponibile");
+    }
+
     editor.render();
-};
+    };
 
 $(document).ready(function () {
     editor.init();

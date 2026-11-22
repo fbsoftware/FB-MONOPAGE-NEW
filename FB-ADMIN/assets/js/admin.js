@@ -42,6 +42,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (view === "media") {
                 loadMedia();
                 }
+                if (view === "enumerati") {
+                loadEnumerati();
+                }
             });
 
         });

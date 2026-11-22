@@ -3,7 +3,7 @@
         "tema": null,
         "page": "Curling",
         "version": "2.0",
-        "updated_at": "2026-11-16T19:19:14+01:00"
+        "updated_at": "2026-11-19T18:24:12+01:00"
     },
     "global": {
         "colors": {
@@ -56,7 +56,10 @@
                                 "padding": 20,
                                 "margin": 0,
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         }
                     ],
@@ -171,7 +174,7 @@
             ]
         }
     ],
-    "selectedType": null,
-    "selectedId": null,
+    "selectedType": "widget",
+    "selectedId": "w1795109038801_1",
     "isDirty": true
 }

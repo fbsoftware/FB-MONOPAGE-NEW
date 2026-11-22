@@ -398,6 +398,62 @@ const links = `
     }
     };
 
+
+ // ==================================================
+ // WIDGET TEST ENUMERATI
+ // ==================================================
+
+editor.widgets.testEnumerati = {
+
+    label: "Test Enumerati",
+    icon: "🧪",
+
+    defaultProps: {
+        text: "Prova enumerati",
+        stato: ""
+    },
+
+    fields: {
+
+        text: {
+            type: "text",
+            label: "Titolo",
+            group: "contenuto"
+        },
+
+        stato: {
+            type: "enumeratiSelect",
+            label: "Stato",
+            group: "contenuto",
+            settore: "stato"
+        }
+    },
+
+    render: function(widget) {
+
+        const p = widget.props || {};
+
+        const escapeHtml = str => String(str ?? "")
+            .replace(/[&<>"']/g, c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c]));
+
+        return `
+            <div class="widget-test-enumerati">
+                <strong>${escapeHtml(p.text)}</strong>
+                <div>
+                    Stato: ${escapeHtml(p.stato || "Attivo")}
+                </div>
+            </div>
+        `;
+    }
+};
+
+
 // ==================================================
 // WIDGET HEADER
 // ==================================================
@@ -432,14 +488,10 @@ fields:{
         group:"contenuto"
     },
     level:{
-        type:"select",
+        type:"enumeratiSelect",
         label:"Tag",
         group:"contenuto",
-        options:{
-            h1:"H1",
-            h2:"H2",
-            h3:"H3"
-        }
+        settore:"htag"
     },
 
 fontFamily: {
@@ -483,14 +535,11 @@ fontFamily: {
         }
     },
 
-    align:{
-        type:"select",
-        label:"Allineamento",
-        group:"stile",
-        options:{
-            left:"Sinistra",
-            center:"Centro",
-            right:"Destra"   }
+    align: {
+        type: "enumeratiSelect",
+        label: "Allineamento",
+        group: "stile",
+        settore: "allineamento"
     },
 
     color:{
@@ -2427,6 +2476,51 @@ if(field.type === "number"){
         `;
     }
  
+    
+    if (field.type === "enumeratiSelect") {
+
+        const settore = field.settore || "";
+
+        const records = (editor.enumerati || [])
+            .filter(record =>
+                record.xtipo === settore &&
+                record.xcod !== "*" &&
+                String(record.xstat ?? "").trim() === ""
+            )
+            .sort((a, b) => a.xprog - b.xprog);
+
+        const escapeHtml = str => String(str ?? "")
+            .replace(/[&<>"']/g, c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c]));
+
+        let options = "";
+
+        records.forEach(record => {
+
+            const selected =
+                String(record.xcod) === String(value ?? "")
+                    ? "selected"
+                    : "";
+
+            options += `
+                <option value="${escapeHtml(record.xcod)}" ${selected}>
+                    ${escapeHtml(record.xdes)}
+                </option>
+            `;
+        });
+
+        input = `
+            <select ${attr}>
+                ${options}
+            </select>
+        `;
+    }
+
 
     if (field.type === "iconPicker") {
 

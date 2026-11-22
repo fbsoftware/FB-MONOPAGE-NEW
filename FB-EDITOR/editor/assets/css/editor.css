@@ -1,7 +1,13 @@
 * {
     box-sizing: border-box;
 }
-
+:root {
+    --editor-bg: #ffffff;
+    --editor-panel-bg: #222222;
+    --editor-panel-text: #ffffff;
+    --editor-text: #222222;
+    --editor-accent: #087cff;
+}
  body {
     margin: 0;
     font-family: var(--font-body);
@@ -93,8 +99,8 @@ img:hover {
   #inspector,
   .style-section {
     overflow: auto;
-    background: #222;
-    color: white;
+    background: var(--editor-panel-bg);
+    color: var(--editor-panel-text);
     padding:5px;    
 }
 
@@ -1024,4 +1030,27 @@ body {
 
 #editor.inspector-closed #toggle-inspector {
     left: 12px;
+}
+/* Versione software nella barra superiore */
+
+.editor-software-version {
+    font-size: 13px;
+    font-weight: 500;
+    color: #666;
+    white-space: nowrap;
+    margin-left: auto;
+    margin-right: 12px;
+}
+/* ==========================================
+   COLORI INTERFACCIA INSPECTOR
+   Indipendenti dalla palette del sito
+========================================== */
+
+#inspector h1,
+#inspector h2,
+#inspector h3,
+#widget-inspector h1,
+#widget-inspector h2,
+#widget-inspector h3 {
+    color: #ffffff;
 }

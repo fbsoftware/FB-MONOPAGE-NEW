@@ -308,7 +308,21 @@ if ($global && isset($layoutData['section'])) {
             <?php endif; ?>
 
             </div>    <!--    TITOLO -->
+            <!-- Versione software -->
+            <div class="editor-software-version">
+                <?php
+                $siteConfigFile = __DIR__ . '/site-config.json';
+                $siteConfig = is_file($siteConfigFile)
+                    ? json_decode(file_get_contents($siteConfigFile), true)
+                    : [];
 
+                $softwareVersion = $siteConfig['software']['version'] ?? 'N/D';
+                ?>
+
+                <span>
+                    FB-EDITOR v<?= htmlspecialchars($softwareVersion, ENT_QUOTES, 'UTF-8') ?>
+                </span>
+            </div>
             <!-- Bottoni -->
             <div class="editor-topbar-action">
                 <button id="save-layout" class="top-action-btn"> 

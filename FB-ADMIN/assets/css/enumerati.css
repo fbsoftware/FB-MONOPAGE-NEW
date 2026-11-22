@@ -1,0 +1,179 @@
+        .admin-enumerati h2 {
+            margin-bottom: 20px;
+        }
+
+        .admin-enumerati .toolbar {
+            margin-bottom: 20px;
+        }
+
+        .admin-enumerati input, .admin-enumerati button {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .admin-enumerati table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .admin-enumerati th, .admin-enumerati td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        .admin-enumerati tbody tr {
+            cursor: pointer;
+        }
+
+        tbody tr:hover {
+            background: #e7f0ff;
+        }
+
+        .scheda {
+            margin-top: 25px;
+            padding: 20px;
+            background: white;
+            border: 1px solid #ccc;
+        }
+
+        .admin-enumerati .scheda {
+            margin: 8px 0;
+        }
+        /* Campo attivo nella scheda elemento */
+        .scheda input:focus,
+        .scheda select:focus {
+            background-color: #dceeff;
+            outline: 2px solid #80b8ee;
+            outline-offset: 1px;
+        }
+        /* Record sospesi */
+        	.admin-enumerati #elenco tr.stato-sospeso {
+            background-color: #fff2c6;
+        }
+
+        /* Record annullati */
+        .admin-enumerati #elenco tr.stato-annullato {
+            background-color: #e5e5e5;
+            color: #777;
+        }
+
+        /* Evidenziazione al passaggio del mouse */
+        	.admin-enumerati#elenco tr:hover {
+            outline: 2px solid #80b8ee;
+            outline-offset: -2px;
+        }
+        
+        /* =====================================
+        Allineamento scheda elemento
+        ===================================== */
+
+        .scheda {
+            max-width: 750px;
+        }
+
+        .scheda form p {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 10px 0;
+        }
+
+        .scheda form p label {
+            flex: 0 0 110px;
+            font-weight: 600;
+        }
+
+        .scheda form p input,
+        .scheda form p select {
+            width: 260px;
+            box-sizing: border-box;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .scheda form #xdes {
+            width: 480px;
+            max-width: 100%;
+        }
+
+        .scheda form button:first-of-type {
+            margin-left: 125px;
+        }
+
+        /* Campi non modificabili */
+        .scheda form input[readonly] {
+            background-color: #f0f0f0;
+            color: #666;
+            cursor: not-allowed;
+        }
+        /* =====================================
+        Pulsanti stile FB-ADMIN
+        ===================================== */
+
+        .scheda form button,
+        #carica,
+        #nuovoSettore {
+            padding: 9px 22px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Nuovo */
+        #nuovo {
+            background-color: #438a48;
+        }
+
+        #nuovo:hover {
+            background-color: #326d36;
+        }
+
+        /* Salva */
+        #salva {
+            background-color: #167c35;
+        }
+
+        #salva:hover {
+            background-color: #0d5925;
+        }
+
+        /* Annulla */
+        #annulla {
+            background-color: #73864b;
+        }
+
+        #annulla:hover {
+            background-color: #586837;
+        }
+        /* Carica */
+        #carica {
+            background-color: #438a48;
+        }
+
+        #carica:hover {
+            background-color: #326d36;
+        }
+        #nuovoSettore {
+    background-color: #438a48;
+}
+
+        #nuovoSettore:hover {
+            background-color: #326d36;
+        }
+        /* Focus da tastiera */
+        .scheda form button:focus-visible,
+        #carica:focus-visible {
+            outline: 2px solid #80b8ee;
+            outline-offset: 2px;
+        }
