@@ -1,4 +1,7 @@
 <?php
+// ini_set('display_errors', '1');
+// ini_set('display_startup_errors', '1');
+// error_reporting(E_ALL);
 require_once 'FB-EDITOR/config/app.php';
 require_once 'FB-EDITOR/lib/site-renderer.php';
 
@@ -98,6 +101,7 @@ $pageContent = file_exists($pagePath)
     <meta charset="UTF-8">
     <title>Sito di FB</title>
     <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/site.css">
+    <link rel="stylesheet" href="<?= APP_URL ?>/FB-EDITOR/widgets/img-zoom/img-zoom.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -157,5 +161,7 @@ window.addEventListener("load", function() {
 </script>
 </main>
 <script src="<?= ASSETS_URL ?>/js/site-slider.js"></script>
+<script src="<?= APP_URL ?>/FB-EDITOR/widgets/img-zoom/img-zoom.js"></script>
+<script src="<?= APP_URL ?>/FB-EDITOR/widgets/img-zoom/site-img-zoom.js"></script>
 </body>
 </html>

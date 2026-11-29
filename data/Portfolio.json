@@ -3,20 +3,20 @@
         "tema": null,
         "page": "Portfolio",
         "version": "2.0",
-        "updated_at": "2026-11-05T20:29:18+01:00"
+        "updated_at": "2026-11-24T18:04:56+01:00"
     },
     "global": {
         "colors": {
             "primary": "#066a0d",
-            "secondary": "#51d661",
+            "secondary": "#4cc25a",
             "accent": "#ffa500",
             "text": "#222222",
-            "bg": "#aaf3b9"
+            "bg": "#a1f7b2"
         },
         "typography": {
             "heading": {
-                "fontFamily": "Inter",
-                "weight": 400
+                "fontFamily": "Roboto",
+                "weight": 600
             },
             "body": {
                 "fontFamily": "Inter",
@@ -34,14 +34,16 @@
     },
     "sections": [
         {
-            "id": "w1791203289940_1",
-            "background": "var(--color-primary)",
-            "padding": "",
-            "margin": "",
+            "id": "w1795454514113_1",
+            "background": "#ffffff",
+            "height": "100",
+            "padding": "0",
+            "margin": "0",
             "columns": [
                 {
-                    "id": "w1791203289941_2",
-                    "width": 50,
+                    "id": "w1795454514113_2",
+                    "height": 100,
+                    "width": 30,
                     "widgets": [
                         {
                             "id": "w1791203289941_3",
@@ -51,38 +53,47 @@
                                 "level": "h2",
                                 "align": "center",
                                 "color": "var(--color-bg)",
-                                "padding": "20",
-                                "margin": 0,
+                                "padding": "10",
+                                "margin": "18",
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         }
                     ],
-                    "height": 104
+                    "background": "var(--color-primary)"
                 },
                 {
-                    "id": "w1791203289941_4",
-                    "width": 100,
+                    "id": "col-1795534043077-79",
+                    "width": 70,
+                    "height": 100,
+                    "padding": 0,
+                    "margin": 0,
                     "widgets": [
                         {
-                            "id": "w1791203289941_5",
-                            "type": "text",
+                            "id": "w1795534062385_1",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "var(--color-bg)",
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-bg",
+                                "customColor": "#f22121",
                                 "padding": "20",
-                                "margin": 0,
+                                "margin": "1",
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
                         }
                     ],
-                    "height": 102,
-                    "background": "var(--color-primary)"
+                    "backgroundType": "color",
+                    "background": "var(--color-secondary)"
                 }
             ],
-            "height": "108"
+            "customCss": "gap:0px;\n"
         },
         {
             "id": "w1791203313508_6",
@@ -114,22 +125,28 @@
                             "props": {
                                 "src": "assets\/images\/fb-home.png",
                                 "alt": "",
-                                "align": "center",
+                                "align": "left",
                                 "height": "136",
                                 "customCss": "",
                                 "imgCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "margin": 0,
+                                "padding": 0,
+                                "lightbox": true
                             }
                         },
                         {
-                            "id": "w1791203313508_10",
-                            "type": "text",
+                            "id": "w1795453143037_2",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": "20",
+                                "html": "<p style=\"text-align: left;\">Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-primary",
+                                "customColor": "#f22222",
+                                "padding": 0,
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -138,8 +155,8 @@
                             "id": "w1792774428515_1",
                             "type": "button",
                             "props": {
-                                "text": "CERCA",
-                                "url": "#",
+                                "text": "GUARDA",
+                                "url": "https:\/\/faustobresciani.it",
                                 "align": "center",
                                 "color": "#000000",
                                 "sfondo": "#ffa500",
@@ -148,14 +165,14 @@
                                 "padding": 20,
                                 "fontSize": "22px",
                                 "fontWeight": "600",
-                                "customCss": "",
+                                "customCss": "font-family:inter;",
                                 "buttonCss": "",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 500,
-                    "padding": 0
+                    "padding": 40
                 },
                 {
                     "id": "w1791203313508_11",
@@ -181,7 +198,7 @@
                             "props": {
                                 "src": "assets\/images\/FB-EDITOR.jpg",
                                 "alt": "",
-                                "align": "center",
+                                "align": "left",
                                 "height": "136",
                                 "customCss": "",
                                 "imgCss": "",
@@ -192,14 +209,17 @@
                             }
                         },
                         {
-                            "id": "w1791203313508_14",
-                            "type": "text",
+                            "id": "w1795453194098_3",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": 20,
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": 0,
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -208,8 +228,8 @@
                             "id": "w1792774493681_2",
                             "type": "button",
                             "props": {
-                                "text": "CERCA",
-                                "url": "#",
+                                "text": "GUARDA",
+                                "url": "http:\/\/localhost\/FB-MONOPAGE-NEW\/index.php",
                                 "align": "center",
                                 "color": "#000000",
                                 "sfondo": "#ffa500",
@@ -218,14 +238,14 @@
                                 "padding": 20,
                                 "fontSize": "22px",
                                 "fontWeight": "600",
-                                "customCss": "",
+                                "customCss": "font-family:inter;",
                                 "buttonCss": "",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 500,
-                    "padding": 0
+                    "padding": 40
                 },
                 {
                     "id": "w1791203313508_15",
@@ -251,22 +271,28 @@
                             "props": {
                                 "src": "assets\/images\/erbe.jpg",
                                 "alt": "",
-                                "align": "center",
+                                "align": "left",
                                 "height": "136",
                                 "customCss": "",
                                 "imgCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "margin": 0,
+                                "padding": 0,
+                                "lightbox": false
                             }
                         },
                         {
-                            "id": "w1791203313508_18",
-                            "type": "text",
+                            "id": "w1795453209581_4",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": 20,
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": 0,
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -275,7 +301,7 @@
                             "id": "w1792774497450_3",
                             "type": "button",
                             "props": {
-                                "text": "CERCA",
+                                "text": "GUARDA",
                                 "url": "#",
                                 "align": "center",
                                 "color": "#000000",
@@ -285,14 +311,14 @@
                                 "padding": 20,
                                 "fontSize": "22px",
                                 "fontWeight": "600",
-                                "customCss": "",
+                                "customCss": "font-family:inter;",
                                 "buttonCss": "",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 500,
-                    "padding": 0
+                    "padding": 40
                 },
                 {
                     "id": "w1791203313508_19",
@@ -322,18 +348,24 @@
                                 "height": "136",
                                 "customCss": "",
                                 "imgCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "margin": 0,
+                                "padding": 0,
+                                "lightbox": false
                             }
                         },
                         {
-                            "id": "w1791203313508_22",
-                            "type": "text",
+                            "id": "w1795453226689_5",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": 20,
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": 0,
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -342,8 +374,8 @@
                             "id": "w1792774502929_4",
                             "type": "button",
                             "props": {
-                                "text": "CERCA",
-                                "url": "#",
+                                "text": "GUARDA",
+                                "url": "http:\/\/fael.net",
                                 "align": "center",
                                 "color": "#000000",
                                 "sfondo": "#ffa500",
@@ -352,20 +384,21 @@
                                 "padding": 20,
                                 "fontSize": "22px",
                                 "fontWeight": "600",
-                                "customCss": "",
+                                "customCss": "font-family:inter;",
                                 "buttonCss": "",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 500,
-                    "padding": 0
+                    "padding": 40
                 }
             ],
             "height": "500"
         }
     ],
-    "selectedType": "column",
-    "selectedId": "w1791203313508_19",
-    "isDirty": true
+    "selectedType": "widget",
+    "selectedId": "w1792774502929_4",
+    "isDirty": true,
+    "openInspectorGroup": "stile"
 }

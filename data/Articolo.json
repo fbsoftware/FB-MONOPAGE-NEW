@@ -3,7 +3,7 @@
         "tema": null,
         "page": "Articolo",
         "version": "2.0",
-        "updated_at": "2026-11-11T18:45:59+01:00"
+        "updated_at": "2026-11-29T18:29:20+01:00"
     },
     "global": {
         "colors": {
@@ -15,8 +15,8 @@
         },
         "typography": {
             "heading": {
-                "fontFamily": "Inter",
-                "weight": 400
+                "fontFamily": "Roboto",
+                "weight": 600
             },
             "body": {
                 "fontFamily": "Inter",
@@ -130,20 +130,6 @@
                                 "customClass": "",
                                 "icone": "https:\/\/fonts.google.com\/icons?hl=it"
                             }
-                        },
-                        {
-                            "id": "w1794323094617_1",
-                            "type": "richtext",
-                            "props": {
-                                "html": "<p>Scrivi qui il testo ecco fatto<\/p>",
-                                "padding": 0,
-                                "margin": 0,
-                                "fontFamily": "Georgia",
-                                "fontWeight": "700",
-                                "fontSize": "h2",
-                                "customCss": "",
-                                "customClass": ""
-                            }
                         }
                     ],
                     "height": 327,
@@ -182,7 +168,7 @@
                             "type": "spacer",
                             "props": {
                                 "text": "",
-                                "height": "52",
+                                "height": "8",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -198,26 +184,33 @@
                                 "padding": 20,
                                 "margin": 0,
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         },
                         {
-                            "id": "w1791205355925_4",
-                            "type": "text",
+                            "id": "w1795456048443_1",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": "0",
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "padding": "20",
                                 "margin": 0,
-                                "customCss": "padding:0 20px;",
-                                "customClass": ""
+                                "fontFamily": "Inter",
+                                "fontWeight": "400",
+                                "fontSize": "body",
+                                "customCss": "",
+                                "customClass": "",
+                                "color": "global-text",
+                                "customColor": "#222222"
                             }
                         }
                     ],
                     "height": 300
                 }
-            ]
+            ],
+            "height": "300"
         },
         {
             "id": "sec-1791214534651-786",
@@ -233,7 +226,7 @@
                             "id": "w1791214496872_2",
                             "type": "divider",
                             "props": {
-                                "name": "home",
+                                "name": "star",
                                 "size": 48,
                                 "color": "var(--color-primary)",
                                 "padding": 0,
@@ -272,7 +265,7 @@
                                 "imgCss": "border-radius:10px;",
                                 "customClass": "ombra",
                                 "lightbox": true,
-                                "margin": 0,
+                                "margin": "20",
                                 "padding": 0
                             }
                         },
@@ -287,7 +280,7 @@
                             }
                         }
                     ],
-                    "height": 500
+                    "height": 330
                 },
                 {
                     "id": "col-1791214645192-754",
@@ -298,7 +291,7 @@
                             "type": "spacer",
                             "props": {
                                 "text": "",
-                                "height": "85",
+                                "height": "50",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -311,10 +304,13 @@
                                 "level": "h2",
                                 "align": "left",
                                 "color": "var(--color-primary)",
-                                "padding": "0",
+                                "padding": "20",
                                 "margin": 0,
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         },
                         {
@@ -322,36 +318,32 @@
                             "type": "richtext",
                             "props": {
                                 "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
-                                "padding": 0,
+                                "padding": "20",
                                 "margin": 0,
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         }
-                    ]
+                    ],
+                    "height": 500
                 }
             ],
-            "height": "400"
-        },
-        {
-            "id": "sec-1794418585398-607",
-            "background": "#ffffff",
-            "height": 450,
-            "padding": "0",
-            "margin": "0",
-            "columns": [
-                {
-                    "id": "col-1794418585398-527",
-                    "height": 450,
-                    "width": 50,
-                    "widgets": [],
-                    "padding": 20,
-                    "margin": 20
-                }
-            ]
+            "height": "330",
+            "backgroundImage": "",
+            "backgroundGallery": "",
+            "backgroundSection": "",
+            "backgroundType": "gradient",
+            "gradientColor1": "var(--color-primary)",
+            "gradientColor2": "var(--color-bg)",
+            "gradientAngle": "0"
         }
     ],
-    "selectedType": "section",
-    "selectedId": "sec-1794418512251-430",
-    "isDirty": true
+    "selectedType": "column",
+    "selectedId": "col-1791214818607-223",
+    "isDirty": false
 }

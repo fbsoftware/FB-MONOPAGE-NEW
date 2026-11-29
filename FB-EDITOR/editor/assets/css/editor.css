@@ -145,7 +145,7 @@ display: none !important;
 /*========================  */
 .sectioncanvas- {
     position: relative;
-    overflow: hidden;
+    /* overflow: hidden; */
     border: 1px dashed #ddd;
     transition: 0.2s;
     margin-bottom: 20px;
@@ -446,6 +446,10 @@ textarea{
 .inspector-info {
     color: #fff;
     margin-top: 4px;
+}
+.inspector-header {
+    font-weight: bold;
+    background-color: #222;
 }
 /*=================================================
     TOOLBAR                                         

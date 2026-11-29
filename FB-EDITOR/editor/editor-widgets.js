@@ -859,14 +859,19 @@ editor.widgets.richtext = {
                 "global-primary": "Globale primario",
                 "global-secondary": "Globale secondario",
                 "global-accent": "Globale accent",
+                "global-bg": "Globale sfondo",
                 "custom": "Personalizzato"
             }
         },
 
         customColor: {
-            type: "color",
+            type: "colorPicker",
             label: "Colore personalizzato",
-            group: "tipografia"
+            group: "tipografia",
+            showWhen: {
+                field: "color",
+                values: ["custom"]
+            }
         },
 
                 padding: {
@@ -932,12 +937,13 @@ render(widget) {
     const fontSize = `var(--font-size-${size})`;
 
     // COLORE TESTO
-    const colorMap = {
-        "global-text": "var(--color-text)",
-        "global-primary": "var(--color-primary)",
-        "global-secondary": "var(--color-secondary)",
-        "global-accent": "var(--color-accent)"
-    };
+const colorMap = {
+    "global-text": "var(--color-text)",
+    "global-primary": "var(--color-primary)",
+    "global-secondary": "var(--color-secondary)",
+    "global-accent": "var(--color-accent)",
+    "global-bg": "var(--color-bg)"
+};
 
     const color = p.color === "custom"
         ? (p.customColor || "#222222")
@@ -1059,9 +1065,9 @@ editor.widgets.image = {
         return `
             <div class="widget-image ${p.customClass || ''}" 
                 style="text-align:${p.align ?? "left"};
-                margin:${p.margin ?? 0}px;
-                padding:${p.padding ?? 0}px;
-                ${p.customCss ?? ""}">
+                    margin:${p.margin ?? 0}px;
+                    padding:${p.padding ?? 0}px;
+                    ${p.customCss ?? ""}">
                     <img src="${src}" alt="${p.alt ?? ""}" 
                     style="height:${p.height ?? 300}px;
                     ${p.imgCss ?? ""}">
@@ -1653,20 +1659,24 @@ editor.widgets.spacer = {
              label: "Colore linea",
              group: "stile",
              options: {
-                 "global-text": "Globale testo",
-                 "global-primary": "Globale primario",
-                 "global-secondary": "Globale secondario",
-                 "global-accent": "Globale accent",
-                 "custom": "Personalizzato"
-             }
+                "global-text": "Globale testo",
+                "global-primary": "Globale primario",
+                "global-secondary": "Globale secondario",
+                "global-accent": "Globale accent",
+                "global-bg": "Globale sfondo",
+                "custom": "Personalizzato"
+            }
          },
 
          customColor: {
-             type: "color",
-             label: "Colore personalizzato",
-             group: "stile"
-         },
-
+            type: "colorPicker",
+            label: "Colore personalizzato",
+            group: "stile",
+            showWhen: {
+                field: "color",
+                values: ["custom"]
+            }
+        },
          customCss: {
              type: "textarea",
              label: "CSS personalizzato",
@@ -1685,12 +1695,13 @@ editor.widgets.spacer = {
          const p = widget.props || {};
 
          // COLORE
-         const colorMap = {
-             "global-text": "var(--color-text)",
-             "global-primary": "var(--color-primary)",
-             "global-secondary": "var(--color-secondary)",
-             "global-accent": "var(--color-accent)"
-         };
+const colorMap = {
+    "global-text": "var(--color-text)",
+    "global-primary": "var(--color-primary)",
+    "global-secondary": "var(--color-secondary)",
+    "global-accent": "var(--color-accent)",
+    "global-bg": "var(--color-bg)"
+};
 
          const color = p.color === "custom"
              ? (p.customColor || "#222222")
@@ -2203,6 +2214,12 @@ groups[groupName].forEach(fieldName => {
 
     const field = def.fields[fieldName];
 
+    // Visibilità condizionata del campo
+    const visible = !field.showWhen ||
+        field.showWhen.values.includes(
+            widget.props[field.showWhen.field]
+        );
+
         // Nasconde le voci menu quando la sorgente è Menu sito
         if(
             widget.type === "navbar" &&
@@ -2227,7 +2244,9 @@ groups[groupName].forEach(fieldName => {
     const input = editor.renderInspectorInput(fieldName, field, value);
 
     html += `
-        <div class="inspector-row">
+        <div class="inspector-row"
+            data-inspector-field="${fieldName}"
+            ${visible ? "" : 'style="display:none;"'}>
             <label>${field.label}</label>
             ${input}
         </div>
@@ -2437,6 +2456,22 @@ if(field.type === "number"){
                    value="${value}">
         `;
     }
+
+// Selettore cromatico senza colori globali
+if (field.type === "colorPicker") {
+
+    const pickerValue =
+        /^#[0-9a-fA-F]{6}$/.test(value)
+            ? value
+            : "#222222";
+
+    return `
+        <input type="color"
+               ${attr}
+               class="color-picker"
+               value="${pickerValue}">
+    `;
+}
 
     if(field.type === "color"){
         input = `

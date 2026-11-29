@@ -3,7 +3,7 @@
         "tema": null,
         "page": "test-e",
         "version": "2.0",
-        "updated_at": "2026-11-22T20:31:29+01:00"
+        "updated_at": "2026-11-28T16:54:57+01:00"
     },
     "global": {
         "colors": {
@@ -35,7 +35,7 @@
     "sections": [
         {
             "id": "sec-1795111151234-769",
-            "background": "#ffffff",
+            "background": "var(--color-bg)",
             "height": 450,
             "padding": "0",
             "margin": "0",
@@ -44,17 +44,17 @@
                     "id": "col-1795111151234-188",
                     "height": 450,
                     "width": 50,
-                    "padding": 0,
+                    "padding": 20,
                     "margin": 0,
                     "widgets": [
                         {
                             "id": "w1795287333443_1",
                             "type": "header",
                             "props": {
-                                "text": "Titolo",
+                                "text": "Immagine",
                                 "level": "h1",
                                 "align": "center",
-                                "color": "#000000",
+                                "color": "var(--color-primary)",
                                 "fontFamily": "global-heading",
                                 "fontWeight": "global",
                                 "fontSize": "global",
@@ -63,13 +63,117 @@
                                 "customCss": "",
                                 "customClass": ""
                             }
+                        },
+                        {
+                            "id": "w1795527510717_1",
+                            "type": "image",
+                            "props": {
+                                "src": "assets\/images\/image.png",
+                                "alt": "",
+                                "align": "center",
+                                "height": "201",
+                                "margin": "0",
+                                "padding": "25",
+                                "lightbox": false,
+                                "customCss": "",
+                                "imgCss": "",
+                                "customClass": ""
+                            }
                         }
-                    ]
+                    ],
+                    "backgroundType": "color",
+                    "background": "var(--color-accent)"
+                },
+                {
+                    "id": "col-1795528239248-906",
+                    "width": 50,
+                    "height": 450,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": [
+                        {
+                            "id": "w1795528320506_1",
+                            "type": "header",
+                            "props": {
+                                "text": "Titolo ---",
+                                "level": "h2",
+                                "align": "center",
+                                "color": "var(--color-bg)",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global",
+                                "padding": 20,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
+                            "id": "w1795528349838_2",
+                            "type": "richtext",
+                            "props": {
+                                "html": "<div>\n<div>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/div>\n<\/div>",
+                                "color": "global-accent",
+                                "customColor": "var(--color-bg)",
+                                "padding": "20",
+                                "margin": 0,
+                                "fontFamily": "Inter",
+                                "fontWeight": "global",
+                                "fontSize": "global",
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
+                            "id": "w1795881273599_1",
+                            "type": "image",
+                            "props": {
+                                "src": "assets\/images\/trota.jpg",
+                                "alt": "",
+                                "align": "left",
+                                "height": 300,
+                                "margin": 0,
+                                "padding": 0,
+                                "lightbox": false,
+                                "customCss": "",
+                                "imgCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ],
+                    "backgroundType": "color",
+                    "background": "var(--color-text)"
                 }
             ]
+        },
+        {
+            "id": "w1795542788775_1",
+            "background": "var(--color-primary)",
+            "height": 450,
+            "padding": "0",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "w1795542788775_2",
+                    "height": 450,
+                    "width": 50,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": []
+                }
+            ],
+            "backgroundImage": "",
+            "backgroundGallery": "",
+            "backgroundSection": "",
+            "backgroundType": "gradient",
+            "gradientColor1": "var(--color-primary)",
+            "gradientColor2": "var(--color-bg)",
+            "gradientAngle": "0",
+            "gradientType": "linear"
         }
     ],
     "selectedType": "widget",
-    "selectedId": "w1795287333443_1",
-    "isDirty": true
+    "selectedId": "w1795881273599_1",
+    "isDirty": true,
+    "openInspectorGroup": "stile"
 }

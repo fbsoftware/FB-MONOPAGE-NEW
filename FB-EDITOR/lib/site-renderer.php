@@ -1,4 +1,6 @@
 <?php
+require_once APP_ROOT .
+    '/FB-EDITOR/widgets/img-zoom/render-img-zoom.php';
 //=================================
 // Funzioni di supporto video
 //=================================
@@ -352,24 +354,28 @@ case 'separator':
     $margin = (float)($props['margin'] ?? 10);
 
     // COLORE
-    $colorMap = [
-        'global-text'      => 'var(--color-text)',
-        'global-primary'   => 'var(--color-primary)',
-        'global-secondary' => 'var(--color-secondary)',
-        'global-accent'    => 'var(--color-accent)'
-    ];
+$colorMap = [
+    'global-text'      => 'var(--color-text)',
+    'global-primary'   => 'var(--color-primary)',
+    'global-secondary' => 'var(--color-secondary)',
+    'global-accent'    => 'var(--color-accent)',
+    'global-bg'        => 'var(--color-bg)'
+];
 
     $colorChoice = $props['color'] ?? 'global-text';
 
-    if ($colorChoice === 'custom') {
-        $customColor = $props['customColor'] ?? '#222222';
+if ($colorChoice === 'custom') {
+    $customColor = $props['customColor'] ?? '#222222';
 
-        $color = preg_match('/^#[0-9a-fA-F]{6}$/', $customColor)
-            ? $customColor
-            : '#222222';
-    } else {
-        $color = $colorMap[$colorChoice] ?? 'var(--color-text)';
-    }
+    $color = preg_match(
+        '/^(#[0-9a-fA-F]{6}|var\(--color-(primary|secondary|accent|text|bg)\))$/',
+        $customColor
+    )
+        ? $customColor
+        : '#222222';
+} else {
+    $color = $colorMap[$colorChoice] ?? 'var(--color-text)';
+}
 
     $customCss = $props['customCss'] ?? '';
     $customClass = $props['customClass'] ?? '';
@@ -443,14 +449,20 @@ case 'separator':
     $fontSize = 'var(--font-size-' . $sizeChoice . ')';
 
     // COLORE TESTO
-    $colorMap = [
-        'global-text'      => 'var(--color-text)',
-        'global-primary'   => 'var(--color-primary)',
-        'global-secondary' => 'var(--color-secondary)',
-        'global-accent'    => 'var(--color-accent)'
-    ];
+$colorMap = [
+    'global-text'      => 'var(--color-text)',
+    'global-primary'   => 'var(--color-primary)',
+    'global-secondary' => 'var(--color-secondary)',
+    'global-accent'    => 'var(--color-accent)',
+    'global-bg'        => 'var(--color-bg)'
+];
 
     $colorChoice = $props['color'] ?? 'global-text';
+
+    error_log(
+    'RICHTEXT - color: ' . $colorChoice .
+    ' - customColor: ' . ($props['customColor'] ?? 'ASSENTE')
+);
 
     if ($colorChoice === 'custom') {
         $customColor = $props['customColor'] ?? '#222222';
@@ -461,6 +473,7 @@ case 'separator':
     } else {
         $color = $colorMap[$colorChoice] ?? 'var(--color-text)';
     }
+    error_log('RICHTEXT - colore finale: ' . $color);
 
     return '<div class="widget-richtext ' .
         h($customClass) .
@@ -480,6 +493,8 @@ case 'separator':
             return renderGalleryWidgetHTML($widget);  
         case 'imageSlide':
             return renderImageSlideWidgetHTML($widget); 
+        case 'img-zoom':
+            return renderImgZoomWidgetHTML($widget);
 
            return renderHeroWidgetHTML($widget);
         default:
@@ -1215,7 +1230,7 @@ if ($backgroundType === 'gallery' && $backgroundGallery !== '') {
     background:' . h($background) . ';
     padding:' . h($padding) . ';
     margin:' . h($margin) . ';
-    // height:' . h($height) . ';
+    min-height:' . h($height) . ';
     background-position:center ' . h($backgroundPositionY) . ';
     ' . $bgStyle . '
     ' . h($customCss) . '

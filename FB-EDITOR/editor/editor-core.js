@@ -1190,7 +1190,24 @@ $(document).on("input change","#widget-inspector [data-field]",
 
         widget.props = widget.props || {};
         widget.props[field] = value;
+        // Aggiorna visibilità campi condizionati
+        const def = editor.widgets[widget.type];
 
+        Object.entries(def?.fields || {}).forEach(
+            ([fieldName, fieldDef]) => {
+
+                if (fieldDef.showWhen?.field !== field) {
+                    return;
+                }
+
+                const visible =
+                    fieldDef.showWhen.values.includes(value);
+
+                $("#widget-inspector")
+                    .find(`[data-inspector-field="${fieldName}"]`)
+                    .toggle(visible);
+            }
+        );
         editor.state.isDirty = true;
 
         if (

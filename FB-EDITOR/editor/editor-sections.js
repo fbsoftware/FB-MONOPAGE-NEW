@@ -219,7 +219,7 @@ editor.sections = {
                 type: "number",
                 min: 100,
                 max: 900,
-                label: "Altezza sezione",
+                label: "Altezza minima sezione",
                 group: "stile"
             }
 
@@ -418,7 +418,7 @@ if (section.backgroundType === "gradient") {
         .css("background-position", "center")
         .css("position", "relative")
         .css("overflow", "hidden")
-        .css("height", (section.height ?? 450) + "px")
+        .css("min-height", (section.height ?? 450) + "px")
         .css("background-position-y",
             (section.backgroundPositionY ?? 50) + "%")
 
@@ -927,17 +927,21 @@ const res = await fetch(window.APP_URL + "/FB-EDITOR/templates/" + file);    con
 };
 
 //=================================
-//  Editor Render - ricostruisce canvas
-//================================= 
- editor.render = function () {
-  $('#canvas').empty();
+// Editor Render - ricostruisce canvas
+//=================================
+editor.render = function () {
 
-  editor.state.sections.forEach(section => {
-    $('#canvas').append(editor.renderSection(section));
-  });
+    $('#canvas').empty();
 
-  editor.initSortableWidgets();
-  editor.initSortableColumns();
-  editor.initAllSliders();
-  editor.renderPageStructure();
+    editor.state.sections.forEach(section => {
+        $('#canvas').append(editor.renderSection(section));
+    });
+
+    editor.initSortableWidgets();
+    editor.initSortableColumns();
+    editor.initAllSliders();
+
+    editor.initAllImageZooms();
+
+    editor.renderPageStructure();
 };

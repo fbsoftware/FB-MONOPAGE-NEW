@@ -266,7 +266,7 @@ editor.renderColumn = function(column){
         .attr("data-id", column.id)
         .css("flex-basis", (column.width ?? 100) + "%")
         .css("height", (column.height ?? 450) + "px")
-        .css("padding", (column.padding ?? 20) + "px")
+        .css("padding", (column.padding ?? 0) + "px")
         .css("margin", (column.margin ?? 0) + "px")
         .css("background", background)
         .css("flex-grow", 0)

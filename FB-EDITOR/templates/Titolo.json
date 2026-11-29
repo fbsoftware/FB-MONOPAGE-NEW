@@ -1,7 +1,7 @@
 {
     "type": "section",
     "name": "Titolo",
-    "created_at": "2026-11-09T19:08:48+01:00",
+    "created_at": "2026-11-24T18:47:38+01:00",
     "section": {
         "id": "sec-1794155071809-76",
         "background": "#ffffff",
@@ -22,10 +22,13 @@
                             "level": "h2",
                             "align": "center",
                             "color": "var(--color-bg)",
-                            "padding": 20,
+                            "padding": "30",
                             "margin": 0,
                             "customCss": "",
-                            "customClass": ""
+                            "customClass": "",
+                            "fontFamily": "global-heading",
+                            "fontWeight": "global",
+                            "fontSize": "global"
                         }
                     }
                 ],
@@ -36,20 +39,6 @@
                 "width": 70,
                 "widgets": [
                     {
-                        "id": "w1794154463726_3",
-                        "type": "header",
-                        "props": {
-                            "text": "Il curling",
-                            "level": "h2",
-                            "align": "left",
-                            "color": "var(--color-primary)",
-                            "padding": "0",
-                            "margin": 0,
-                            "customCss": "\n",
-                            "customClass": ""
-                        }
-                    },
-                    {
                         "id": "w1794154436280_2",
                         "type": "richtext",
                         "props": {
@@ -57,7 +46,12 @@
                             "padding": 0,
                             "margin": 0,
                             "customCss": "",
-                            "customClass": ""
+                            "customClass": "",
+                            "color": "global-text",
+                            "customColor": "#222222",
+                            "fontFamily": "global-body",
+                            "fontWeight": "global",
+                            "fontSize": "global"
                         }
                     }
                 ],

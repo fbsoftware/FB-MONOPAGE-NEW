@@ -1,10 +1,19 @@
 <style id="fb-theme">
 :root {
     --color-primary: #066a0d;
-    --color-secondary: #51d661;
+    --color-secondary: #4cc25a;
     --color-accent: #ffa500;
     --color-text: #222222;
-    --color-bg: #aaf3b9;
+    --color-bg: #a1f7b2;
+    --font-heading: 'Roboto';
+    --font-weight-heading: 600;
+    --font-body: 'Inter';
+    --font-weight-body: 400;
+    --font-size-h1: 48px;
+    --font-size-h2: 36px;
+    --font-size-h3: 28px;
+    --font-size-body: 16px;
+    --font-size-small: 14px;
 }
 </style>
 <section class="page-section" id="" style="
@@ -25,23 +34,36 @@
         margin:0px;
         background:transparent;
         
-    "><div class="widget-header " style="text-align:center;
-                padding:20px;
-                margin:0px;
-                 "><h2 style="color:var(--color-bg);">Template</h2></div></div><div class="page-column" style="
+    "><div class="widget-spacer " 
+                        style="height:20px;
+                        ">
+                    </div><div class="widget-header "><h2 style="
+            font-family:var(--font-heading);
+            font-weight:var(--font-weight-heading);
+            font-size:var(--font-size-h2);
+            text-align:center;
+            color:var(--color-bg);
+            padding:20px;
+            margin:0px;
+            
+        ">Template</h2></div></div><div class="page-column" style="
         flex-basis:60%;
         height:180px;
         padding:20px;
         margin:0px;
         background:var(--color-secondary);
         
-    "><div class="widget-richtext" style="
-                padding:0px;
-                margin:0px;
-                color:066a0d;
+    "><div class="widget-richtext " style="
+            font-family:var(--font-body);
+            font-weight:var(--font-weight-body);
+            font-size:var(--font-size-body);
+            color:var(--color-text);
+            padding:0px;
+            margin:0px;
+            color:066a0d;
 
 
-            ">
+        ">
             
             <p>Sono mostrati 4 esempi di template che si possono inserire in una pagina.<br></p><ul><li><b>CTA</b></li><li><b>link a siti</b></li><li><b>card con icona</b></li><li><b>card con immagine</b></li></ul><p></p>
         
@@ -60,7 +82,7 @@
 "><div class="page-columns" style="position:relative;z-index:2;"><div class="page-column" style="
         flex-basis:25%;
         height:400px;
-        padding:0px;
+        padding:20px;
         margin:0px;
         background:var(--color-secondary);
         /*border-top: 2px solid;
@@ -71,10 +93,16 @@ border-color: 0a9413;
 border-radius: 10px;
 box-shadow: 8px 5px 5px rgba(0, 0, 0, 1);
     transition: box-shadow 0.3s ease;
-    "><div class="widget-header " style="text-align:center;
-                padding:10px;
-                margin:0px;
-                 "><h1 style="color:var(--color-text);">C T A</h1></div><div class="widget-text " 
+    "><div class="widget-header "><h1 style="
+            font-family:var(--font-heading);
+            font-weight:var(--font-weight-heading);
+            font-size:var(--font-size-h1);
+            text-align:center;
+            color:var(--color-text);
+            padding:10px;
+            margin:0px;
+            
+        ">C T A</h1></div><div class="widget-text " 
                 style="text-align:left; 
                 color:var(--color-text);
                 padding:20px;
@@ -94,23 +122,29 @@ box-shadow: 8px 5px 5px rgba(0, 0, 0, 1);
                     font-weight:600;
                     color:#000000;
                     cursor:pointer;
-                    
+                    font-family:inter;
                 ">
                     CERCA
                 </a>
             </div></div><div class="page-column" style="
         flex-basis:25%;
         height:500px;
-        padding:0px;
+        padding:20px;
         margin:0px;
         background:var(--color-secondary);
         border:1px solid red;
 border-radius:10px;
 
-    "><div class="widget-header " style="text-align:center;
-                padding:20px;
-                margin:10px;
-                 "><h3 style="color:var(--color-text);">faustobresciani.it</h3></div><div class="widget-image "
+    "><div class="widget-header "><h3 style="
+            font-family:var(--font-heading);
+            font-weight:var(--font-weight-heading);
+            font-size:var(--font-size-h3);
+            text-align:center;
+            color:var(--color-text);
+            padding:20px;
+            margin:10px;
+            
+        ">faustobresciani.it</h3></div><div class="widget-image "
                     style="justify-content:center;
                     align-items:center;
                     margin:0px;
@@ -140,23 +174,29 @@ border-radius:10px;
                     font-weight:600;
                     color:#000000;
                     cursor:pointer;
-                    
+                    font-family:inter;
                 ">
                     CERCA
                 </a>
             </div></div><div class="page-column" style="
         flex-basis:25%;
         height:400px;
-        padding:0px;
+        padding:20px;
         margin:0px;
         background:var(--color-secondary);
         border:1px solid red;
 border-radius:10px;
 
-    "><div class="widget-header " style="text-align:center;
-                padding:20px;
-                margin:0px;
-                 "><h2 style="color:#000000;">Abitazione</h2></div><div class="widget-icon " 
+    "><div class="widget-header "><h2 style="
+            font-family:var(--font-heading);
+            font-weight:var(--font-weight-heading);
+            font-size:var(--font-size-h2);
+            text-align:center;
+            color:#000000;
+            padding:20px;
+            margin:0px;
+            
+        ">Abitazione</h2></div><div class="widget-icon " 
                 style="display:flex;
                     justify-content:center;
                     align-items:center;
@@ -191,23 +231,29 @@ border-radius:10px;
                     font-weight:600;
                     color:#000000;
                     cursor:pointer;
-                    
+                    font-family:inter;
                 ">
                     CERCA
                 </a>
             </div></div><div class="page-column" style="
         flex-basis:25%;
         height:522px;
-        padding:0px;
+        padding:20px;
         margin:0px;
         background:var(--color-secondary);
         border:1px solid red;
 border-radius:10px;
 
-    "><div class="widget-header " style="text-align:center;
-                padding:20px;
-                margin:0px;
-                 "><h2 style="color:#000000;">jQuery</h2></div><div class="widget-image "
+    "><div class="widget-header "><h2 style="
+            font-family:var(--font-heading);
+            font-weight:var(--font-weight-heading);
+            font-size:var(--font-size-h2);
+            text-align:center;
+            color:#000000;
+            padding:20px;
+            margin:0px;
+            
+        ">jQuery</h2></div><div class="widget-image "
                     style="justify-content:center;
                     align-items:center;
                     margin:0px;
@@ -237,7 +283,7 @@ border-radius:10px;
                     font-weight:600;
                     color:#000000;
                     cursor:pointer;
-                    
+                    font-family:inter;
                 ">
                     CERCA
                 </a>

@@ -3,20 +3,20 @@
         "tema": null,
         "page": "servizi",
         "version": "2.0",
-        "updated_at": "2026-10-29T21:12:10+01:00"
+        "updated_at": "2026-11-23T18:37:47+01:00"
     },
     "global": {
         "colors": {
-            "primary": "#0a9413",
-            "secondary": "#51d661",
+            "primary": "#066a0d",
+            "secondary": "#4cc25a",
             "accent": "#ffa500",
             "text": "#222222",
-            "bg": "#88f19d"
+            "bg": "#a1f7b2"
         },
         "typography": {
             "heading": {
-                "fontFamily": "Inter",
-                "weight": 400
+                "fontFamily": "Roboto",
+                "weight": 600
             },
             "body": {
                 "fontFamily": "Inter",
@@ -65,21 +65,25 @@
                     "width": 100,
                     "widgets": [
                         {
-                            "id": "w1791202888610_22",
-                            "type": "text",
+                            "id": "w1795454685979_1",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "var(--color-text)",
-                                "padding": "20",
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-primary",
+                                "customColor": "var(--color-bg)",
+                                "padding": 0,
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 107,
-                    "background": "var(--color-secondary)"
+                    "background": "var(--color-secondary)",
+                    "padding": 20
                 }
             ],
             "height": "108"
@@ -102,10 +106,13 @@
                                 "level": "h2",
                                 "align": "center",
                                 "color": "#000000",
-                                "padding": "20",
+                                "padding": "30",
                                 "margin": 0,
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         },
                         {
@@ -120,18 +127,38 @@
                                 "margin": 0,
                                 "customCss": "",
                                 "iconCss": "",
+                                "customClass": "",
+                                "icone": "https:\/\/fonts.google.com\/icons?hl=it"
+                            }
+                        },
+                        {
+                            "id": "w1795455119661_6",
+                            "type": "richtext",
+                            "props": {
+                                "html": "",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": 0,
+                                "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
+                                "customCss": "",
                                 "customClass": ""
                             }
                         },
                         {
-                            "id": "w1791202858395_5",
-                            "type": "text",
+                            "id": "w1795455162805_7",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
                                 "padding": "20",
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -151,13 +178,13 @@
                                 "fontSize": "16",
                                 "fontWeight": "600",
                                 "customCss": "",
-                                "buttonCss": "",
+                                "buttonCss": "font-family:inter;",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 400,
-                    "padding": 0
+                    "padding": 10
                 },
                 {
                     "id": "w1791202858395_6",
@@ -174,7 +201,10 @@
                                 "padding": "20",
                                 "margin": 0,
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         },
                         {
@@ -193,14 +223,17 @@
                             }
                         },
                         {
-                            "id": "w1791202858395_9",
-                            "type": "text",
+                            "id": "w1795454754504_3",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": 20,
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": "10",
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -220,13 +253,13 @@
                                 "fontSize": "16",
                                 "fontWeight": "600",
                                 "customCss": "",
-                                "buttonCss": "",
+                                "buttonCss": "font-family:inter;",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 400,
-                    "padding": 0
+                    "padding": 30
                 },
                 {
                     "id": "w1791202858395_10",
@@ -262,14 +295,17 @@
                             }
                         },
                         {
-                            "id": "w1791202858395_13",
-                            "type": "text",
+                            "id": "w1795454771083_4",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": 20,
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": "10",
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -289,13 +325,13 @@
                                 "fontSize": "16",
                                 "fontWeight": "600",
                                 "customCss": "",
-                                "buttonCss": "",
+                                "buttonCss": "font-family:inter;",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 400,
-                    "padding": 0
+                    "padding": 30
                 },
                 {
                     "id": "w1791202858395_14",
@@ -331,14 +367,17 @@
                             }
                         },
                         {
-                            "id": "w1791202858395_17",
-                            "type": "text",
+                            "id": "w1795454785135_5",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "left",
-                                "color": "#000000",
-                                "padding": 20,
+                                "html": "<p>Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": "10",
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -358,18 +397,18 @@
                                 "fontSize": "16",
                                 "fontWeight": "600",
                                 "customCss": "",
-                                "buttonCss": "",
+                                "buttonCss": "font-family:inter;",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 400,
-                    "padding": 0
+                    "padding": 30
                 }
             ]
         }
     ],
     "selectedType": null,
     "selectedId": null,
-    "isDirty": false
+    "isDirty": true
 }

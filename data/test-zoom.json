@@ -1,0 +1,123 @@
+{
+    "meta": {
+        "tema": null,
+        "page": "test-zoom",
+        "version": "2.0",
+        "updated_at": "2026-11-29T17:49:41+01:00"
+    },
+    "global": {
+        "colors": {
+            "primary": "#066a0d",
+            "secondary": "#4cc25a",
+            "accent": "#ffa500",
+            "text": "#222222",
+            "bg": "#a1f7b2"
+        },
+        "typography": {
+            "heading": {
+                "fontFamily": "Roboto",
+                "weight": 600
+            },
+            "body": {
+                "fontFamily": "Inter",
+                "weight": 400
+            },
+            "sizes": {
+                "h1": 48,
+                "h2": 36,
+                "h3": 28,
+                "body": 16,
+                "small": 14
+            }
+        },
+        "fonts": []
+    },
+    "sections": [
+        {
+            "id": "sec-1795884133432-392",
+            "background": "var(--color-bg)",
+            "height": 450,
+            "padding": "",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "col-1795884133432-144",
+                    "height": 450,
+                    "width": 50,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": [
+                        {
+                            "id": "w1795884145834_1",
+                            "type": "img-zoom",
+                            "props": {
+                                "src": "assets\/images\/auto.jpg",
+                                "alt": "",
+                                "mode": "lens",
+                                "zoom": "3",
+                                "lens": "200",
+                                "width": 100,
+                                "padding": "20",
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "col-1795969976537-664",
+                    "width": 50,
+                    "height": 455,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": [
+                        {
+                            "id": "w1795969979361_1",
+                            "type": "header",
+                            "props": {
+                                "text": "Lente",
+                                "level": "h2",
+                                "align": "left",
+                                "color": "#000000",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global",
+                                "padding": 20,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
+                            "id": "w1795969983012_2",
+                            "type": "richtext",
+                            "props": {
+                                "html": "<p>Analizza i particolari che pi&ugrave; ti interessano con la lente di ingrandimento.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": "20",
+                                "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ]
+                }
+            ],
+            "backgroundImage": "",
+            "backgroundGallery": "",
+            "backgroundSection": "",
+            "backgroundType": "gradient",
+            "gradientColor1": "var(--color-bg)",
+            "gradientColor2": "var(--color-primary)",
+            "gradientAngle": "180"
+        }
+    ],
+    "selectedType": "widget",
+    "selectedId": "w1795884145834_1",
+    "isDirty": true
+}

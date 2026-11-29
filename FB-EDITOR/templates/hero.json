@@ -1,34 +1,30 @@
 {
     "type": "section",
     "name": "hero",
-    "created_at": "2026-10-02T17:58:28+02:00",
+    "created_at": "2026-11-24T18:52:45+01:00",
     "section": {
-        "id": "sec-1790440961546-111",
-        "background": "var(--color-bg)",
-        "padding": "",
-        "margin": "",
+        "id": "sec-1795542626135-0",
+        "background": "var(--color-primary)",
+        "height": 450,
+        "padding": "0",
+        "margin": "0",
         "columns": [
             {
-                "id": "col-1790611465320-502",
-                "width": 100,
-                "widgets": [
-                    {
-                        "id": "w1790611468313_1",
-                        "type": "hero",
-                        "props": {
-                            "image": "assets\/images\/mulinello.jpg",
-                            "title": "HERO",
-                            "text": "testo",
-                            "height": "364",
-                            "overlay": true,
-                            "customCss": "",
-                            "customClass": "hero"
-                        }
-                    }
-                ],
-                "height": 405
+                "id": "col-1795542626135-186",
+                "height": 450,
+                "width": 50,
+                "padding": 0,
+                "margin": 0,
+                "widgets": []
             }
         ],
-        "height": "405"
+        "backgroundImage": "",
+        "backgroundGallery": "",
+        "backgroundSection": "",
+        "backgroundType": "gradient",
+        "gradientColor1": "var(--color-primary)",
+        "gradientColor2": "var(--color-bg)",
+        "gradientAngle": "0",
+        "gradientType": "linear"
     }
 }

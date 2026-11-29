@@ -52,5 +52,11 @@
         "type": "page",
         "target": "Curling",
         "level": 0
+    },
+    {
+        "title": "Test Zoom",
+        "type": "page",
+        "target": "test-zoom",
+        "level": 0
     }
 ]

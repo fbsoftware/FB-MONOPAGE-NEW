@@ -3,20 +3,20 @@
         "tema": null,
         "page": "Video",
         "version": "2.0",
-        "updated_at": "2026-11-03T16:41:27+01:00"
+        "updated_at": "2026-11-24T14:27:53+01:00"
     },
     "global": {
         "colors": {
             "primary": "#066a0d",
-            "secondary": "#51d661",
+            "secondary": "#4cc25a",
             "accent": "#ffa500",
             "text": "#222222",
-            "bg": "#aaf3b9"
+            "bg": "#a1f7b2"
         },
         "typography": {
             "heading": {
-                "fontFamily": "Inter",
-                "weight": 400
+                "fontFamily": "Roboto",
+                "weight": 600
             },
             "body": {
                 "fontFamily": "Inter",
@@ -41,7 +41,7 @@
             "columns": [
                 {
                     "id": "w1793304510083_2",
-                    "width": 50,
+                    "width": 30,
                     "widgets": [
                         {
                             "id": "w1793304510083_3",
@@ -54,7 +54,10 @@
                                 "padding": "20",
                                 "margin": 0,
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         }
                     ],
@@ -62,24 +65,29 @@
                 },
                 {
                     "id": "w1793304510083_4",
-                    "width": 100,
+                    "width": 70,
                     "widgets": [
                         {
-                            "id": "w1793304510083_5",
-                            "type": "text",
+                            "id": "w1795456805399_1",
+                            "type": "richtext",
                             "props": {
-                                "text": "Pagina con testo e video da YouTube.",
-                                "align": "left",
-                                "color": "var(--color-text)",
-                                "padding": "20",
+                                "html": "<p>Pagina con testo e video da YouTube.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": 0,
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 107,
-                    "background": "var(--color-secondary)"
+                    "background": "var(--color-secondary)",
+                    "padding": 20,
+                    "margin": 0
                 }
             ],
             "height": "108"
@@ -95,6 +103,16 @@
                     "width": 50,
                     "widgets": [
                         {
+                            "id": "w1795456892149_4",
+                            "type": "spacer",
+                            "props": {
+                                "text": "",
+                                "height": "92",
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
                             "id": "w1791206905207_1",
                             "type": "header",
                             "props": {
@@ -109,14 +127,17 @@
                             }
                         },
                         {
-                            "id": "w1791206907327_2",
-                            "type": "text",
+                            "id": "w1795456841908_3",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "right",
-                                "color": "#000000",
-                                "padding": 20,
+                                "html": "<p style=\"text-align: right;\">\"Che coss'&egrave; l'amor\" &egrave; un brano del cantautore Vinicio Capossela, contenuto nell'album \"Camera a sud\", pubblicato nel 1994. La canzone, una metafora amara e dissacrante sull'amore e su tutti i suoi risvolti, &egrave; divenuta nota al grande pubblico per essere stata utilizzata da Aldo, Giovanni &amp; Giacomo nel loro primo film \"Tre uomini e una gamba\" del 1997, durante la partita di calcio Italia - Marocco sulla spiaggia.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": 0,
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -146,9 +167,93 @@
                 }
             ],
             "height": "440"
+        },
+        {
+            "id": "sec-1795526602717-693",
+            "background": "var(--color-bg)",
+            "height": 450,
+            "padding": "0",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "col-1795526602717-106",
+                    "height": 450,
+                    "width": 50,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": [
+                        {
+                            "id": "w1795526658162_1",
+                            "type": "video",
+                            "props": {
+                                "url": "sLeqgXpgAG8",
+                                "aspectRatio": "16:9",
+                                "align": "center",
+                                "padding": 20,
+                                "margin": 20,
+                                "customCss": "",
+                                "videoCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "col-1795526648275-398",
+                    "width": 50,
+                    "height": 450,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": [
+                        {
+                            "id": "w1795526843297_4",
+                            "type": "spacer",
+                            "props": {
+                                "text": "",
+                                "height": "77",
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
+                            "id": "w1795526730453_2",
+                            "type": "header",
+                            "props": {
+                                "text": " \"Joseph Joseph\" - MARION & SOBO BAND feat. Joscho Stephan",
+                                "level": "h3",
+                                "align": "center",
+                                "color": "#000000",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global",
+                                "padding": 20,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
+                        {
+                            "id": "w1795526734383_3",
+                            "type": "richtext",
+                            "props": {
+                                "html": "<p>Another lovely concert with our virtuoso guest guitarist Joscho Stephan! This song is not only known by the version sung by the Andrew Sisters. In German it's known as: \"Sie will nicht Blumen und nicht Schokolade\"!<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": 0,
+                                "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ]
+                }
+            ]
         }
     ],
     "selectedType": "column",
-    "selectedId": "w1793304510083_4",
+    "selectedId": "col-1791206844640-895",
     "isDirty": true
 }

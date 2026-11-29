@@ -2,7 +2,7 @@
     "type": "footer",
     "section": {
         "id": "sec-1790866219539-348",
-        "background": "var(--color-bg)",
+        "background": "var(--color-primary)",
         "padding": "",
         "margin": "",
         "columns": [
@@ -16,9 +16,9 @@
                         "props": {
                             "source": "manual",
                             "orientation": "vertical",
-                            "align": "left",
+                            "align": "right",
                             "gap": 20,
-                            "color": "var(--color-primary)",
+                            "color": "var(--color-accent)",
                             "fontSize": "12",
                             "padding": 10,
                             "customCss": "",
@@ -59,20 +59,9 @@
                             "lightbox": false,
                             "customCss": "",
                             "imgCss": "",
-                            "customClass": ""
-                        }
-                    },
-                    {
-                        "id": "w1790866223555_3",
-                        "type": "text",
-                        "props": {
-                            "text": "FB-EDITOR - by fbsoftware ",
-                            "align": "center",
-                            "color": "var(--color-primary)",
-                            "padding": "20",
+                            "customClass": "",
                             "margin": 0,
-                            "customCss": "font-weight:bold;",
-                            "customClass": ""
+                            "padding": 0
                         }
                     },
                     {
@@ -84,9 +73,27 @@
                             "customCss": "",
                             "customClass": ""
                         }
+                    },
+                    {
+                        "id": "w1795452451706_1",
+                        "type": "richtext",
+                        "props": {
+                            "html": "<h3 style=\"text-align: center;\"><strong>FB-EDITOR - by fbsoftware&nbsp;</strong></h3>",
+                            "color": "global-bg",
+                            "customColor": "#222222",
+                            "padding": 0,
+                            "margin": 0,
+                            "fontFamily": "Georgia",
+                            "fontWeight": "global",
+                            "fontSize": "h3",
+                            "customCss": "",
+                            "customClass": ""
+                        }
                     }
                 ],
-                "height": 150
+                "height": 150,
+                "backgroundType": "gradient",
+                "gradientAngle": 0
             },
             {
                 "id": "col-1791471697440-869",
@@ -97,10 +104,15 @@
                         "type": "richtext",
                         "props": {
                             "html": "\n            \n            <p>Fausto bresciani 'fbsoftware'</p><p>email: fbsoftware@libero.it</p><p>sito: faustobresciani.it</p>\n        \n        ",
-                            "padding": 0,
+                            "padding": "20",
                             "margin": 0,
-                            "customCss": "color:#0a9413;\nfont-size:12px;\n",
-                            "customClass": ""
+                            "customCss": "\n",
+                            "customClass": "",
+                            "color": "global-bg",
+                            "customColor": "#222222",
+                            "fontFamily": "Inter",
+                            "fontWeight": "global",
+                            "fontSize": "small"
                         }
                     }
                 ],
@@ -108,6 +120,13 @@
             }
         ],
         "height": "130",
-        "customCss": ""
+        "customCss": "",
+        "backgroundImage": "",
+        "backgroundGallery": "",
+        "backgroundSection": "",
+        "backgroundType": "empty",
+        "gradientColor1": "var(--color-bg)",
+        "gradientColor2": "var(--color-primary)",
+        "gradientAngle": "0"
     }
 }

@@ -3,20 +3,20 @@
         "tema": null,
         "page": "template-1",
         "version": "2.0",
-        "updated_at": "2026-11-06T15:02:34+01:00"
+        "updated_at": "2026-11-23T18:41:50+01:00"
     },
     "global": {
         "colors": {
             "primary": "#066a0d",
-            "secondary": "#51d661",
+            "secondary": "#4cc25a",
             "accent": "#ffa500",
             "text": "#222222",
-            "bg": "#aaf3b9"
+            "bg": "#a1f7b2"
         },
         "typography": {
             "heading": {
-                "fontFamily": "Inter",
-                "weight": 400
+                "fontFamily": "Roboto",
+                "weight": 600
             },
             "body": {
                 "fontFamily": "Inter",
@@ -43,6 +43,16 @@
                     "id": "w1793303211362_2",
                     "width": 40,
                     "widgets": [
+                        {
+                            "id": "w1795455692919_1",
+                            "type": "spacer",
+                            "props": {
+                                "text": "",
+                                "height": "20",
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        },
                         {
                             "id": "w1793303211362_3",
                             "type": "header",
@@ -135,7 +145,7 @@
                                 "fontSize": "22px",
                                 "fontWeight": "600",
                                 "customCss": "",
-                                "buttonCss": "",
+                                "buttonCss": "font-family:inter;",
                                 "customClass": ""
                             }
                         }
@@ -143,7 +153,8 @@
                     "customClass": "",
                     "customCss": "\/*border-top: 2px solid;\nborder-right: 4px solid;\nborder-bottom: 5px solid;\nborder-left :6px solid;*\/\nborder-color: 0a9413;\nborder-radius: 10px;\nbox-shadow: 8px 5px 5px rgba(0, 0, 0, 1);\n    transition: box-shadow 0.3s ease;",
                     "height": 400,
-                    "background": "var(--color-secondary)"
+                    "background": "var(--color-secondary)",
+                    "padding": 20
                 },
                 {
                     "id": "w1793296619245_6",
@@ -160,7 +171,10 @@
                                 "padding": "20",
                                 "margin": "10",
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         },
                         {
@@ -204,13 +218,13 @@
                                 "fontSize": "22px",
                                 "fontWeight": "600",
                                 "customCss": "",
-                                "buttonCss": "",
+                                "buttonCss": "font-family:inter;",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 500,
-                    "padding": 0,
+                    "padding": 20,
                     "customCss": "border:1px solid red;\nborder-radius:10px;\n",
                     "background": "var(--color-secondary)"
                 },
@@ -275,13 +289,13 @@
                                 "fontSize": "22px",
                                 "fontWeight": "600",
                                 "customCss": "",
-                                "buttonCss": "",
+                                "buttonCss": "font-family:inter;",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 400,
-                    "padding": 0,
+                    "padding": 20,
                     "customCss": "border:1px solid red;\nborder-radius:10px;\n",
                     "background": "var(--color-secondary)"
                 },
@@ -344,13 +358,13 @@
                                 "fontSize": "22px",
                                 "fontWeight": "600",
                                 "customCss": "",
-                                "buttonCss": "",
+                                "buttonCss": "font-family:inter;",
                                 "customClass": ""
                             }
                         }
                     ],
                     "height": 522,
-                    "padding": 0,
+                    "padding": 20,
                     "customCss": "border:1px solid red;\nborder-radius:10px;\n",
                     "background": "var(--color-secondary)"
                 }
@@ -358,7 +372,7 @@
             "height": "550"
         }
     ],
-    "selectedType": "column",
-    "selectedId": "w1793303211362_4",
+    "selectedType": null,
+    "selectedId": null,
     "isDirty": true
 }

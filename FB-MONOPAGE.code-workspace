@@ -1,10 +1,13 @@
 {
 	"folders": [
 		{
-			"path": "."
+			"path": "../TEST-JSON"
 		},
 		{
-			"path": "../TEST-JSON"
+			"path": "../FAEL"
+		},
+		{
+			"path": "."
 		}
 	]
 }
