@@ -437,6 +437,7 @@ trashButton.className = "admin-media-trash";
 trashButton.textContent = "Sposta nel cestino";
 
 trashButton.addEventListener("click", async () => {
+
     const confirmed = confirm(
         "Vuoi spostare nel cestino l'immagine:\n" +
         image.name +
@@ -448,78 +449,22 @@ trashButton.addEventListener("click", async () => {
     trashButton.disabled = true;
     trashButton.textContent = "Verifica in corso...";
 
-
     try {
 
-        // Esegue la richiesta di spostamento.
-        // La conferma aggiuntiva è inviata soltanto se necessaria.
-        async function requestTrash(force = false) {
-
-            const response = await fetch(
-                window.APP_URL + "/FB-EDITOR/api/media-trash.php",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
-                    body: new URLSearchParams({
-                        path: image.path,
-                        ...(force ? { force: "CONFIRM_USED" } : {})
-                    })
-                }
-            );
-
-            const raw = await response.text();
-            let result;
-
-            try {
-                result = JSON.parse(raw);
-            } catch {
-                throw new Error(
-                    "Risposta del server non valida. Controllare media-trash.php."
-                );
+        const response = await fetch(
+            window.APP_URL + "/FB-EDITOR/api/media-trash.php",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    path: image.path
+                })
             }
+        );
 
-            return { response, result };
-        }
-
-        // Prima richiesta: verifica normale
-        let { response, result } = await requestTrash();
-
-        // Il server ha rilevato un'immagine utilizzata
-        if (result.requires_confirmation === true) {
-
-            const references = [];
-
-            // Riferimenti rilevati nei file pubblicati
-            if (Array.isArray(result.published_references)) {
-                references.push(...result.published_references);
-            }
-
-            const referenceText = references.length
-                ? "\n\nRiferimenti rilevati:\n" +
-                  references.join("\n")
-                : "";
-
-            const confirmed = confirm(
-                "ATTENZIONE: IMMAGINE UTILIZZATA\n\n" +
-                "L'immagine:\n" +
-                image.path +
-                "\n\nrisulta utilizzata nel sito." +
-                referenceText +
-                "\n\nSpostandola nel cestino potrebbe non essere " +
-                "più visibile nelle pagine o nelle gallery." +
-                "\n\nPotrai comunque ripristinarla." +
-                "\n\nVuoi procedere?"
-            );
-
-            if (!confirmed) {
-                return;
-            }
-
-            // Seconda richiesta: conferma esplicita
-            ({ response, result } = await requestTrash(true));
-        }
+        const result = await response.json();
 
         if (!response.ok || !result.success) {
             throw new Error(
@@ -527,24 +472,23 @@ trashButton.addEventListener("click", async () => {
             );
         }
 
-alert("Immagine spostata nel cestino.");
+        alert("Immagine spostata nel cestino.");
 
-// Pulisce il pannello dei dettagli dell'immagine eliminata
-details.replaceChildren();
-details.textContent = "Seleziona un'immagine";
+        details.replaceChildren();
+        details.textContent = "Seleziona un'immagine";
 
-// Aggiorna la Libreria Media
-await loadMedia();
-    }
+        await loadMedia();
 
-    catch (error) {
+    } catch (error) {
+
         alert("Spostamento non eseguito: " + error.message);
         console.error("Errore cestino media:", error);
 
-    } 
-    finally {
+    } finally {
+
         trashButton.disabled = false;
         trashButton.textContent = "Sposta nel cestino";
+
     }
 });
 
@@ -614,9 +558,28 @@ details.append(
 
             items.forEach(item => {
                 const card = document.createElement("button");
-                card.type = "button";
-                card.className = "admin-media-item";
-                card.textContent = item.name;
+card.type = "button";
+card.className = "admin-media-item";
+
+// Miniatura immagine cestinata
+const thumbnail = document.createElement("img");
+
+const thumbnailUrl = new URL(
+    window.APP_URL + "/FB-EDITOR/api/media-trash-preview.php",
+    window.location.href
+);
+
+thumbnailUrl.searchParams.set("id", item.id);
+
+thumbnail.src = thumbnailUrl.toString();
+thumbnail.alt = item.name || "";
+thumbnail.loading = "lazy";
+
+// Nome immagine
+const name = document.createElement("span");
+name.textContent = item.name || "";
+
+card.append(thumbnail, name);
 
                 card.addEventListener("click", () => {
                     details.replaceChildren();

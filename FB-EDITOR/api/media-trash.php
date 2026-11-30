@@ -17,9 +17,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 $path = $_POST['path'] ?? null;
 
-// Conferma esplicita per immagini utilizzate
-$force = ($_POST['force'] ?? '') === 'CONFIRM_USED';
-
 if (!is_string($path) || !preg_match('~^assets/(?:images|galleries)/(?!/)[a-zA-Z0-9_./ -]+\.(?:jpe?g|png|webp|gif|svg)$~iD', $path)
     || str_contains($path, '..') || str_contains($path, '//') || str_contains($path, '/./')) {
     trashReply(400, ['success' => false, 'error' => 'Percorso non valido']);
@@ -47,12 +44,11 @@ if (!$usage['complete'] || $usage['checked_json'] === 0) {
     ]);
 }
 
-// Se utilizzata, richiedi conferma esplicita
-if ($usage['used'] && !$force) {
+// Blocca lo spostamento delle immagini utilizzate
+if ($usage['used']) {
     trashReply(409, [
         'success' => false,
-        'requires_confirmation' => true,
-        'error' => 'Immagine utilizzata: conferma necessaria',
+        'error' => 'Spostamento bloccato: immagine utilizzata',
         'usage' => $usage
     ]);
 }
@@ -87,11 +83,11 @@ foreach ($scan as $folder) {
 }
 $publishedReferences = array_values(array_unique($publishedReferences));
 
-if (!empty($publishedReferences) && !$force) {
+// Blocca lo spostamento se ci sono riferimenti nei file pubblicati
+if (!empty($publishedReferences)) {
     trashReply(409, [
         'success' => false,
-        'requires_confirmation' => true,
-        'error' => 'Immagine utilizzata nei file pubblicati: conferma necessaria',
+        'error' => 'Spostamento bloccato: immagine utilizzata nei file pubblicati',
         'usage' => $usage,
         'published_references' => $publishedReferences
     ]);

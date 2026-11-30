@@ -3,7 +3,7 @@
         "tema": null,
         "page": "test-zoom",
         "version": "2.0",
-        "updated_at": "2026-11-29T17:49:41+01:00"
+        "updated_at": "2026-11-30T17:49:38+01:00"
     },
     "global": {
         "colors": {
@@ -51,7 +51,7 @@
                             "id": "w1795884145834_1",
                             "type": "img-zoom",
                             "props": {
-                                "src": "assets\/images\/auto.jpg",
+                                "src": "assets\/images\/aereo-pec2.png",
                                 "alt": "",
                                 "mode": "lens",
                                 "zoom": "3",
@@ -117,7 +117,7 @@
             "gradientAngle": "180"
         }
     ],
-    "selectedType": "widget",
-    "selectedId": "w1795884145834_1",
+    "selectedType": null,
+    "selectedId": null,
     "isDirty": true
 }

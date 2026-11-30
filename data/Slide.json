@@ -3,20 +3,20 @@
         "tema": null,
         "page": "Slide",
         "version": "2.0",
-        "updated_at": "2026-11-06T14:12:08+01:00"
+        "updated_at": "2026-11-30T12:40:24+01:00"
     },
     "global": {
         "colors": {
             "primary": "#066a0d",
-            "secondary": "#51d661",
+            "secondary": "#4cc25a",
             "accent": "#ffa500",
             "text": "#222222",
-            "bg": "#aaf3b9"
+            "bg": "#a1f7b2"
         },
         "typography": {
             "heading": {
-                "fontFamily": "Inter",
-                "weight": 400
+                "fontFamily": "Roboto",
+                "weight": 600
             },
             "body": {
                 "fontFamily": "Inter",
@@ -41,7 +41,7 @@
             "columns": [
                 {
                     "id": "col-1791213398818-808",
-                    "width": 43,
+                    "width": 36,
                     "widgets": [
                         {
                             "id": "w1791213488509_4",
@@ -61,31 +61,38 @@
                                 "level": "h2",
                                 "align": "right",
                                 "color": "#000000",
-                                "padding": 20,
+                                "padding": "10",
                                 "margin": 0,
                                 "customCss": "",
-                                "customClass": ""
+                                "customClass": "",
+                                "fontFamily": "global-heading",
+                                "fontWeight": "global",
+                                "fontSize": "global"
                             }
                         },
                         {
-                            "id": "w1791213483967_3",
-                            "type": "text",
+                            "id": "w1796038615897_1",
+                            "type": "richtext",
                             "props": {
-                                "text": "Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.",
-                                "align": "right",
-                                "color": "#000000",
-                                "padding": 20,
+                                "html": "<p style=\"text-align: right;\">Lorem ipsum dolor sit amet. Sit minus quibusdam eum error blanditiis sed suscipit minus. Sed voluptatem eaque non quam quis quo asperiores quisquam qui harum sunt.<\/p>",
+                                "color": "global-text",
+                                "customColor": "#222222",
+                                "padding": 0,
                                 "margin": 0,
+                                "fontFamily": "global-body",
+                                "fontWeight": "global",
+                                "fontSize": "global",
                                 "customCss": "",
                                 "customClass": ""
                             }
                         }
                     ],
-                    "height": 506
+                    "height": 506,
+                    "padding": 20
                 },
                 {
                     "id": "col-1791213459185-925",
-                    "width": 57,
+                    "width": 65,
                     "widgets": [
                         {
                             "id": "w1791213412198_1",
@@ -105,10 +112,16 @@
                     "padding": 20
                 }
             ],
-            "height": "444"
+            "height": "444",
+            "backgroundImage": "",
+            "backgroundGallery": "",
+            "backgroundSection": "",
+            "backgroundType": "gradient",
+            "gradientColor1": "var(--color-bg)",
+            "gradientColor2": "var(--color-primary)"
         }
     ],
-    "selectedType": "widget",
-    "selectedId": "w1791213412198_1",
+    "selectedType": "column",
+    "selectedId": "col-1791213398818-808",
     "isDirty": true
 }
