@@ -1,0 +1,71 @@
+{
+    "meta": {
+        "tema": null,
+        "page": "test-pdf",
+        "version": "2.0",
+        "updated_at": "2026-12-02T19:24:39+01:00"
+    },
+    "global": {
+        "colors": {
+            "primary": "#066a0d",
+            "secondary": "#4cc25a",
+            "accent": "#ffa500",
+            "text": "#222222",
+            "bg": "#a1f7b2"
+        },
+        "typography": {
+            "heading": {
+                "fontFamily": "Roboto",
+                "weight": 600
+            },
+            "body": {
+                "fontFamily": "Inter",
+                "weight": 400
+            },
+            "sizes": {
+                "h1": 48,
+                "h2": 36,
+                "h3": 28,
+                "body": 16,
+                "small": 14
+            }
+        },
+        "fonts": []
+    },
+    "sections": [
+        {
+            "id": "sec-1796230698134-882",
+            "background": "#ffffff",
+            "height": 450,
+            "padding": "0",
+            "margin": "0",
+            "columns": [
+                {
+                    "id": "col-1796230698134-561",
+                    "height": 600,
+                    "width": 100,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": [
+                        {
+                            "id": "w1796235439587_1",
+                            "type": "pdf-book",
+                            "props": {
+                                "pdf": "http:\/\/localhost\/FB-MONOPAGE-NEW\/FB-EDITOR\/widgets\/pdf-book\/vendor\/books\/pdf\/CondoLiving.pdf",
+                                "height": 600,
+                                "theme": "black",
+                                "padding": 0,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "selectedType": null,
+    "selectedId": null,
+    "isDirty": true
+}

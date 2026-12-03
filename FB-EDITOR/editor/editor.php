@@ -17,6 +17,7 @@ require_once '../config/app.php';
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="<?= APP_URL ?>/FB-EDITOR/editor/assets/css/editor.css">
 <link rel="stylesheet" href="<?= APP_URL ?>/FB-EDITOR/widgets/img-zoom/img-zoom.css">
+<link rel="stylesheet" href="<?= APP_URL ?>/FB-EDITOR/widgets/pdf-book/pdf-book.css">
 <link rel="stylesheet" href="<?= APP_URL ?>/FB-EDITOR/media/media-manager.css">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
@@ -495,7 +496,15 @@ window.APP_URL = <?= json_encode(APP_URL) ?>;
 <script src="editor-widgets.js"></script>
 <script src="<?= APP_URL ?>/FB-EDITOR/widgets/img-zoom/img-zoom.js"></script>
 <script src="<?= APP_URL ?>/FB-EDITOR/widgets/img-zoom/widget-img-zoom.js"></script>
-<script src="editor-dragdrop.js"></script>
+<!-- PDF BOOK - Librerie vendor -->
+<script src="<?= APP_URL ?>/FB-EDITOR/widgets/pdf-book/vendor/js/html2canvas.min.js"></script>
+<script src="<?= APP_URL ?>/FB-EDITOR/widgets/pdf-book/vendor/js/three.min.js"></script>
+<script src="<?= APP_URL ?>/FB-EDITOR/widgets/pdf-book/vendor/js/pdf.min.js"></script>
+<script src="<?= APP_URL ?>/FB-EDITOR/widgets/pdf-book/vendor/js/3dflipbook.min.js"></script>
+
+<!-- PDF BOOK - Moduli FB-EDITOR -->
+<script src="<?= APP_URL ?>/FB-EDITOR/widgets/pdf-book/pdf-book.js"></script>
+<script src="<?= APP_URL ?>/FB-EDITOR/widgets/pdf-book/widget-pdf-book.js"></script><script src="editor-dragdrop.js"></script>
 <script src="editor-state.js"></script>
 <script src="editor-render.js"></script>        <!-- quì editor.render() definizione -->
 <script src="editor.js"></script>

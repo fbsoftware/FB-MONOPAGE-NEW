@@ -511,57 +511,6 @@ $(document).on("click", ".widget-delete", function(e){
     editor.render();
 
 });
-//===============================
-//  3️⃣ Gestione modifica valori 
-//===============================
-$(document).on("input change", "#widget-inspector [data-field]", function(){
-    const field = $(this).data("field");
-    const value = $(this).val();
-
-    // Il contenitore delle voci menu non è un campo
-    // gestito dall'handler generico.
-    if ($(this).hasClass("menu-items-editor")) {
-        return;
-    }
-    
-    editor.state.isDirty = true;
-
-    let item;
-
-    if (editor.state.selectedType === "widget"){
-        item = editor.findWidgetById(editor.state.selectedId);
-    }
-
-    if (editor.state.selectedType === "column"){
-        item = editor.findColumnById(editor.state.selectedId);
-    }
-
-    if (!item) return;
-
-    if (!item.props) item.props = {};
-
-    // Caso speciale: navbar.items è JSON
-    if (field === "items") {
-
-    if (!$(this).is("textarea")) {
-        return;
-    }
-
-    try {
-        item.props[field] = JSON.parse(value);
-    } catch (e) {
-        console.warn("JSON voci menu non valido", value, e);
-        return;
-    }
-
-    editor.render();
-    return;
-}
-
-    item.props[field] = value;
-
-    editor.render(); // refresh canvas
-});
 
 //=======================================
 //  Gestione modifica voci menu (navbar)
@@ -1169,58 +1118,125 @@ $(document).on("change", "#widget-inspector input[type='checkbox'][data-field]",
     }
 );
 
+
 //======================================
-//  Gestione modifica valori inspector (Escluso checkbox )
+// Gestione unificata valori Inspector
+// Escluso checkbox
 //======================================
-$(document).on("input change","#widget-inspector [data-field]",
+$(document).on(
+    "input change",
+    "#widget-inspector [data-field]",
     function () {
 
-        if ($(this).is(":checkbox")) {
+        const $input = $(this);
+
+        // Esclusione campi con gestione autonoma
+        if (
+            $input.is(":checkbox") ||
+            $input.hasClass("menu-items-editor")
+        ) {
             return;
         }
 
-        const field = $(this).data("field");
-        const value = $(this).val();
+        const field = $input.data("field");
+        const value = $input.val();
 
-        const widget = editor.findWidgetById(editor.state.selectedId);
+        let item = null;
 
-        if (!widget || editor.state.selectedType !== "widget") {
-            return;
+        // Individua elemento selezionato
+        if (editor.state.selectedType === "widget") {
+            item = editor.findWidgetById(
+                editor.state.selectedId
+            );
         }
 
-        widget.props = widget.props || {};
-        widget.props[field] = value;
-        // Aggiorna visibilità campi condizionati
-        const def = editor.widgets[widget.type];
+        if (editor.state.selectedType === "column") {
+            item = editor.findColumnById(
+                editor.state.selectedId
+            );
+        }
 
-        Object.entries(def?.fields || {}).forEach(
-            ([fieldName, fieldDef]) => {
+        if (!item) return;
 
-                if (fieldDef.showWhen?.field !== field) {
-                    return;
-                }
+        item.props = item.props || {};
 
-                const visible =
-                    fieldDef.showWhen.values.includes(value);
+        // Caso speciale: voci menu JSON
+        if (field === "items") {
 
-                $("#widget-inspector")
-                    .find(`[data-inspector-field="${fieldName}"]`)
-                    .toggle(visible);
+            if (!$input.is("textarea")) return;
+
+            try {
+                item.props[field] = JSON.parse(value);
+            } catch (e) {
+                console.warn(
+                    "JSON voci menu non valido",
+                    value,
+                    e
+                );
+                return;
             }
-        );
+
+        } else {
+
+            item.props[field] = value;
+
+        }
+
         editor.state.isDirty = true;
 
-        if (
-            field === "folder" &&
-            (widget.type === "gallery" || widget.type === "slide")
-        ) {
-            editor.loadGalleryImages(value);
-            return;
+        // Funzioni specifiche dei widget
+        if (editor.state.selectedType === "widget") {
+
+            const def = editor.widgets[item.type];
+
+            // Ridimensionamento diretto PDF Book
+            if (
+                item.type === "pdf-book" &&
+                field === "height"
+            ) {
+                editor.resizePDFBook(item);
+                return;
+            }
+
+            // Visibilità campi condizionati
+            Object.entries(def?.fields || {}).forEach(
+                ([fieldName, fieldDef]) => {
+
+                    if (fieldDef.showWhen?.field !== field) {
+                        return;
+                    }
+
+                    const visible =
+                        fieldDef.showWhen.values.includes(value);
+
+                    $("#widget-inspector")
+                        .find(
+                            `[data-inspector-field="${fieldName}"]`
+                        )
+                        .toggle(visible);
+                }
+            );
+
+            // Caricamento immagini Gallery / Slide
+            if (
+                field === "folder" &&
+                (
+                    item.type === "gallery" ||
+                    item.type === "imageSlide"
+                )
+            ) {
+                editor.loadGalleryImages(value);
+                return;
+            }
+
         }
 
+        // Unica ricostruzione del Canvas per evento
         editor.render();
+
     }
 );
+
 //==================================
 //  LETTURA BOOLEANI
 //==================================

@@ -1,0 +1,29 @@
+/* ==========================================
+   FB-EDITOR - Widget PDF Book
+   ========================================== */
+
+.fb-pdf-book {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fb-pdf-book-viewer {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    background-color: #333333;
+}
+
+.fb-pdf-book-placeholder {
+    padding: 30px;
+    text-align: center;
+    background-color: #eeeeee;
+    color: #666666;
+    border: 1px dashed #aaaaaa;
+    box-sizing: border-box;
+}
+
+.fb-pdf-book-viewer.fullscreen {
+    background-color: #333333;
+}

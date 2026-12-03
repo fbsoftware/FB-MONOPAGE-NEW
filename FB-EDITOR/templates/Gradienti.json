@@ -1,0 +1,48 @@
+{
+    "type": "section",
+    "name": "Gradienti",
+    "created_at": "2026-12-03T17:39:45+01:00",
+    "section": {
+        "id": "sec-1794500494677-197",
+        "background": "var(--color-bg)",
+        "height": "400",
+        "padding": "0",
+        "margin": "0",
+        "columns": [
+            {
+                "id": "col-1794670792925-581",
+                "height": 450,
+                "width": 50,
+                "padding": 0,
+                "margin": 0,
+                "widgets": [],
+                "backgroundType": "gradient",
+                "gradientAngle": 0,
+                "gradientType": "radial",
+                "gradientColor1": "var(--color-primary)",
+                "gradientColor2": "var(--color-bg)"
+            },
+            {
+                "id": "col-1794671173504-291",
+                "height": 450,
+                "width": 50,
+                "padding": 0,
+                "margin": 0,
+                "widgets": [],
+                "backgroundType": "gradient",
+                "gradientAngle": 0,
+                "gradientType": "linear",
+                "gradientColor1": "var(--color-primary)",
+                "gradientColor2": "var(--color-bg)"
+            }
+        ],
+        "backgroundImage": "",
+        "backgroundGallery": "",
+        "backgroundSection": "",
+        "backgroundType": "empty",
+        "gradientColor1": "var(--color-primary)",
+        "gradientColor2": "var(--color-bg)",
+        "gradientAngle": "180",
+        "gradientType": "linear"
+    }
+}

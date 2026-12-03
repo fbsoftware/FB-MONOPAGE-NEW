@@ -400,61 +400,6 @@ const links = `
 
 
  // ==================================================
- // WIDGET TEST ENUMERATI
- // ==================================================
-
-editor.widgets.testEnumerati = {
-
-    label: "Test Enumerati",
-    icon: "🧪",
-
-    defaultProps: {
-        text: "Prova enumerati",
-        stato: ""
-    },
-
-    fields: {
-
-        text: {
-            type: "text",
-            label: "Titolo",
-            group: "contenuto"
-        },
-
-        stato: {
-            type: "enumeratiSelect",
-            label: "Stato",
-            group: "contenuto",
-            settore: "stato"
-        }
-    },
-
-    render: function(widget) {
-
-        const p = widget.props || {};
-
-        const escapeHtml = str => String(str ?? "")
-            .replace(/[&<>"']/g, c => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            }[c]));
-
-        return `
-            <div class="widget-test-enumerati">
-                <strong>${escapeHtml(p.text)}</strong>
-                <div>
-                    Stato: ${escapeHtml(p.stato || "Attivo")}
-                </div>
-            </div>
-        `;
-    }
-};
-
-
-// ==================================================
 // WIDGET HEADER
 // ==================================================
 editor.widgets.header = {
@@ -1951,32 +1896,12 @@ editor.getGalleryImages = function(folder) {
 // ==========================
 // Carica immagini via PHP per il folder selezionato
 // ==========================
-editor.loadGalleryImages = function(folder, targetWidget = null) {
+editor.loadGalleryImages = function(folder) {
 
     if (!folder) return;
 
     const url =
-        `${window.FB_APP.appUrl}/FB-EDITOR/api/list-gallery-images.php?folder=${folder}&t=${Date.now()}`;
-
-    fetch(url)
-        .then(r => r.json())
-        .then(data => {
-
-            if (!data.success) return;
-
-            editor.galleryAssets[folder] = data.images;
-            editor.renderInspector(
-                widget,
-                editor.widgets[widget.type]
-            );
-})
-
-            editor.loadGalleryImages = function(folder, targetWidget = null) {
-
-    if (!folder) return;
-
-    const url =
-        `${window.FB_APP.appUrl}/FB-EDITOR/api/list-gallery-images.php?folder=${folder}&t=${Date.now()}`;
+        `${window.FB_APP.appUrl}/FB-EDITOR/api/list-gallery-images.php?folder=${encodeURIComponent(folder)}&t=${Date.now()}`;
 
     fetch(url)
         .then(r => r.json())
@@ -1996,7 +1921,6 @@ editor.loadGalleryImages = function(folder, targetWidget = null) {
             )
         );
 };
-        }
 
 //=========================
 // Inizializza immagini della gallery al caricamento del widget
@@ -2007,24 +1931,6 @@ editor.initGalleryWidget = function(widget) {
         editor.loadGalleryImages(folder);
     }
 };
-
-//=========================
-// Handler select folder nell’inspector
-//=========================
-$(document).on("change","#widget-inspector [data-field='folder']",
-    function() {
-
-    const folder = $(this).val();
-    const widget = editor.findWidgetById(
-        editor.state.selectedId
-    );
-
-    if (!widget) return;
-
-    widget.props.folder = folder;
-
-    editor.loadGalleryImages(folder, widget);
-});
 
 //=================================
 // editor widget uid

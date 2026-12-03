@@ -3,20 +3,20 @@
         "tema": null,
         "page": "test",
         "version": "2.0",
-        "updated_at": "2026-11-14T17:14:56+01:00"
+        "updated_at": "2026-12-03T19:15:41+01:00"
     },
     "global": {
         "colors": {
             "primary": "#066a0d",
             "secondary": "#4cc25a",
             "accent": "#ffa500",
-            "text": "#ff0000",
+            "text": "#222222",
             "bg": "#a1f7b2"
         },
         "typography": {
             "heading": {
-                "fontFamily": "Inter",
-                "weight": 400
+                "fontFamily": "Roboto",
+                "weight": 600
             },
             "body": {
                 "fontFamily": "Inter",
@@ -34,79 +34,39 @@
     },
     "sections": [
         {
-            "id": "sec-1794500494677-197",
-            "background": "var(--color-bg)",
-            "height": "400",
+            "id": "sec-1796316032269-458",
+            "background": "#ffffff",
+            "height": "900",
             "padding": "0",
             "margin": "0",
             "columns": [
                 {
-                    "id": "col-1794500494677-435",
-                    "height": 450,
-                    "width": 25,
+                    "id": "col-1796316032269-799",
+                    "height": 454,
+                    "width": 50,
                     "padding": 0,
                     "margin": 0,
-                    "widgets": [],
-                    "backgroundType": "color",
-                    "gradientAngle": 0,
-                    "gradientType": "radial",
-                    "gradientColor1": "var(--color-bg)",
-                    "gradientColor2": "var(--color-primary)",
-                    "background": ""
-                },
-                {
-                    "id": "col-1794671136622-852",
-                    "height": 450,
-                    "width": 25,
-                    "padding": 0,
-                    "margin": 0,
-                    "widgets": [],
-                    "backgroundType": "color",
-                    "gradientAngle": 0,
-                    "gradientType": "radial",
-                    "gradientColor1": "var(--color-bg)",
-                    "gradientColor2": "var(--color-primary)",
-                    "background": "var(--color-accent)"
-                },
-                {
-                    "id": "col-1794670792925-581",
-                    "height": 450,
-                    "width": 25,
-                    "padding": 0,
-                    "margin": 0,
-                    "widgets": [],
-                    "backgroundType": "gradient",
-                    "gradientAngle": 0,
-                    "gradientType": "radial",
-                    "gradientColor1": "var(--color-primary)",
-                    "gradientColor2": "var(--color-bg)"
-                },
-                {
-                    "id": "col-1794671173504-291",
-                    "height": 450,
-                    "width": 25,
-                    "padding": 0,
-                    "margin": 0,
-                    "widgets": [],
-                    "backgroundType": "gradient",
-                    "gradientAngle": 0,
-                    "gradientType": "linear",
-                    "gradientColor1": "var(--color-primary)",
-                    "gradientColor2": "var(--color-bg)"
+                    "widgets": [
+                        {
+                            "id": "w1796319084672_1",
+                            "type": "pdf-book",
+                            "props": {
+                                "pdf": "http:\/\/localhost\/FB-MONOPAGE-NEW\/FB-EDITOR\/widgets\/pdf-book\/vendor\/books\/pdf\/CondoLiving.pdf",
+                                "height": "447",
+                                "theme": "black",
+                                "padding": 0,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ]
                 }
-            ],
-            "backgroundImage": "",
-            "backgroundGallery": "",
-            "backgroundSection": "",
-            "backgroundType": "empty",
-            "gradientColor1": "var(--color-primary)",
-            "gradientColor2": "var(--color-bg)",
-            "gradientAngle": "180",
-            "gradientType": "linear"
+            ]
         }
     ],
     "selectedType": "column",
-    "selectedId": "col-1794500494677-435",
+    "selectedId": "col-1796316032269-799",
     "isDirty": true,
     "openInspectorGroup": "stile"
 }

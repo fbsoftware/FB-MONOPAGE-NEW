@@ -3,7 +3,7 @@
         "tema": null,
         "page": "Articolo",
         "version": "2.0",
-        "updated_at": "2026-11-29T18:29:20+01:00"
+        "updated_at": "2026-12-02T17:37:33+01:00"
     },
     "global": {
         "colors": {
@@ -129,6 +129,19 @@
                                 "iconCss": "",
                                 "customClass": "",
                                 "icone": "https:\/\/fonts.google.com\/icons?hl=it"
+                            }
+                        },
+                        {
+                            "id": "w1796229449656_1",
+                            "type": "pdf-book",
+                            "props": {
+                                "pdf": "",
+                                "height": 600,
+                                "theme": "black",
+                                "padding": 0,
+                                "margin": 0,
+                                "customCss": "",
+                                "customClass": ""
                             }
                         }
                     ],
@@ -343,7 +356,7 @@
             "gradientAngle": "0"
         }
     ],
-    "selectedType": "column",
-    "selectedId": "col-1791214818607-223",
+    "selectedType": null,
+    "selectedId": null,
     "isDirty": false
 }
