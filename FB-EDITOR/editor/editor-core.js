@@ -1189,12 +1189,21 @@ $(document).on(
 
             const def = editor.widgets[item.type];
 
-            // Ridimensionamento diretto PDF Book
+            // Aggiornamento dimensioni PDF Book
             if (
                 item.type === "pdf-book" &&
-                field === "height"
+                ["height", "padding", "margin"].includes(field)
             ) {
                 editor.resizePDFBook(item);
+                return;
+            }
+
+            // Cambio dinamico tema PDF Book
+            if (
+                item.type === "pdf-book" &&
+                field === "theme"
+            ) {
+                editor.setPDFBookTheme(item);
                 return;
             }
 

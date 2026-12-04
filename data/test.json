@@ -3,7 +3,7 @@
         "tema": null,
         "page": "test",
         "version": "2.0",
-        "updated_at": "2026-12-03T19:15:41+01:00"
+        "updated_at": "2026-12-04T18:00:11+01:00"
     },
     "global": {
         "colors": {
@@ -53,9 +53,9 @@
                             "props": {
                                 "pdf": "http:\/\/localhost\/FB-MONOPAGE-NEW\/FB-EDITOR\/widgets\/pdf-book\/vendor\/books\/pdf\/CondoLiving.pdf",
                                 "height": "447",
-                                "theme": "black",
-                                "padding": 0,
-                                "margin": 0,
+                                "theme": "white",
+                                "padding": "2",
+                                "margin": "2",
                                 "customCss": "",
                                 "customClass": ""
                             }
@@ -65,8 +65,8 @@
             ]
         }
     ],
-    "selectedType": "column",
-    "selectedId": "col-1796316032269-799",
+    "selectedType": "widget",
+    "selectedId": "w1796319084672_1",
     "isDirty": true,
     "openInspectorGroup": "stile"
 }
