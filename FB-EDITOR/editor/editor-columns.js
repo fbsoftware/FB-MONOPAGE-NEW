@@ -55,16 +55,16 @@ editor.columns = {
             }
         },
         background: {
-        type: "color",
-        label: "Colore sfondo",
-        group: "stile",
-        showWhen: {
-            field: "backgroundType",
-            values: ["color"]
-        }
+            type: "color",
+            label: "Colore sfondo",
+            group: "stile",
+            showWhen: {
+                field: "backgroundType",
+                values: ["color"]
+            }
         },
 
-        gradientType: {
+              gradientType: {
             type: "select",
             label: "Tipo gradiente",
             group: "stile",
@@ -180,6 +180,7 @@ editor.addColumn = function(sectionId){
     if(!section) return;
 
     section.columns.push({
+        ...editor.columns.column.defaultProps,
         id: editor.generateId("col"),
         width: section.columns.length,
         height: 450,
@@ -222,19 +223,10 @@ editor.openColumnInspector = function(Id){
 };
 
 //=================================
-// Render column
+// Applica stili colonna
 //=================================
-editor.renderColumn = function(column){
+editor.applyColumnStyles = function($column, column){
 
-    const selected =
-        editor.state.selectedType === "column" &&
-        column.id === editor.state.selectedId
-        ? "selected"
-        : "";
-
-    //=================================
-    // Sfondo colonna
-    //=================================
     let background = column.background || "transparent";
 
     if (column.backgroundType === "gradient") {
@@ -250,23 +242,43 @@ editor.renderColumn = function(column){
         }
     }
 
-    const $column = $("<div>")
-        .addClass(`canvas-column ${selected}`)
-        .attr("data-id", column.id)
-        .css("flex-basis", (column.width ?? 100) + "%")
-        .css("height", (column.height ?? 450) + "px")
-        .css("padding", (column.padding ?? 0) + "px")
-        .css("margin", (column.margin ?? 0) + "px")
-        .css("background", background)
-        .css("flex-grow", 0)
-        .css("flex-shrink", 0);
-        // customCss
-        if(column.customCss){
+    $column.removeAttr("style").css({
+        "flex-basis": (column.width ?? 100) + "%",
+        "height": (column.height ?? 450) + "px",
+        "padding": (column.padding ?? 0) + "px",
+        "margin": (column.margin ?? 0) + "px",
+        "background": background,
+        "flex-grow": 0,
+        "flex-shrink": 0
+    });
+
+    if(column.customCss){
         $column.attr(
             "style",
             ($column.attr("style") || "") + ";" + column.customCss
         );
     }
+};
+
+//=================================
+// Render column
+//=================================
+//=================================
+// Render column
+//=================================
+editor.renderColumn = function(column){
+
+    const selected =
+        editor.state.selectedType === "column" &&
+        column.id === editor.state.selectedId
+        ? "selected"
+        : "";
+
+    const $column = $("<div>")
+        .addClass(`canvas-column ${selected}`)
+        .attr("data-id", column.id);
+
+    editor.applyColumnStyles($column, column);
 
     const $toolbar = $("<div>")
         .addClass("column-toolbar")
@@ -480,8 +492,7 @@ $(document).on("input change", "[data-column-field]", function(e){
     column[field] = value;
 
 editor.state.isDirty = true;
-
-editor.render();
+editor.refreshColumn(column);
 
 // Aggiorna l'Inspector quando cambia il tipo di sfondo
 if (field === "backgroundType" && e.type === "change") {
@@ -490,3 +501,32 @@ if (field === "backgroundType" && e.type === "change") {
 }
 
 });
+//=================================
+// Aggiorna colonna senza ricrearla
+//=================================
+editor.refreshColumn = function(column){
+
+    const $column = $("#canvas .canvas-column")
+        .filter(function(){
+            return $(this).attr("data-id") === String(column.id);
+        })
+        .filter(function(){
+            return !$(this).closest(
+                ".canvas-section-json-preview"
+            ).length;
+        });
+
+    if (!$column.length) return;
+
+    editor.applyColumnStyles($column, column);
+
+    $column.find(".fb-pdf-book-viewer").each(function(){
+
+        const root = this;
+
+        requestAnimationFrame(function(){
+            root._fbPDFBook?.resize();
+        });
+
+    });
+};

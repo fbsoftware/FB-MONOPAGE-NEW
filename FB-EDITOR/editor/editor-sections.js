@@ -853,15 +853,16 @@ editor.createSection = function(){
         padding: "0",
         margin: "0",
         columns: [
-            {
-                id: editor.utils.uuid("col"),
-                height: 450,
-                width: 50,
-                padding: 0,
-                margin: 0,
-                widgets: []
-            }
-        ]
+        {
+        ...editor.columns.column.defaultProps,
+        id: editor.utils.uuid("col"),
+        height: 450,
+        width: 50,
+        padding: 0,
+        margin: 0,
+        widgets: []
+        }
+]
     };
 
     editor.state.sections.push(section);

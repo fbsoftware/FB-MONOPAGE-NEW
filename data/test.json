@@ -3,7 +3,7 @@
         "tema": null,
         "page": "test",
         "version": "2.0",
-        "updated_at": "2026-12-05T15:07:22+01:00"
+        "updated_at": "2026-12-05T16:57:48+01:00"
     },
     "global": {
         "colors": {
@@ -35,42 +35,67 @@
     "sections": [
         {
             "id": "sec-1796316032269-458",
-            "background": "#ffffff",
-            "height": "900",
+            "background": "var(--color-bg)",
+            "height": "500",
             "padding": "0",
             "margin": "0",
             "columns": [
                 {
                     "id": "col-1796316032269-799",
-                    "height": 696,
+                    "height": 513,
                     "width": 50,
-                    "padding": 0,
-                    "margin": 0,
+                    "padding": 18,
+                    "margin": 24,
                     "widgets": [
                         {
                             "id": "w1796319084672_1",
                             "type": "pdf-book",
                             "props": {
                                 "pdf": "http:\/\/localhost\/FB-MONOPAGE-NEW\/FB-EDITOR\/widgets\/pdf-book\/vendor\/books\/pdf\/CondoLiving.pdf",
-                                "height": "447",
+                                "height": "415",
                                 "theme": "white",
-                                "padding": "2",
-                                "margin": "2",
+                                "padding": "0",
+                                "margin": "0",
                                 "customCss": "",
                                 "customClass": ""
                             }
                         }
-                    ]
+                    ],
+                    "customCss": "",
+                    "backgroundType": "color",
+                    "gradientColor1": "var(--color-primary)",
+                    "gradientColor2": "var(--color-bg)",
+                    "gradientType": "linear",
+                    "background": "var(--color-text)"
                 },
                 {
-                    "id": "col-1796479446889-86",
+                    "id": "col-1796480714118-999",
                     "width": 50,
                     "height": 450,
                     "padding": 0,
                     "margin": 0,
-                    "widgets": []
+                    "widgets": [
+                        {
+                            "id": "w1796481587951_5",
+                            "type": "imageSlide",
+                            "props": {
+                                "folder": "varie",
+                                "height": "405",
+                                "interval": 5000,
+                                "showArrows": true,
+                                "showDots": true,
+                                "customCss": "",
+                                "customClass": ""
+                            }
+                        }
+                    ],
+                    "backgroundType": "gradient"
                 }
-            ]
+            ],
+            "backgroundImage": "",
+            "backgroundGallery": "",
+            "backgroundSection": "",
+            "backgroundType": "empty"
         }
     ],
     "selectedType": "column",

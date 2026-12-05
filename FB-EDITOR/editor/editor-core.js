@@ -471,6 +471,7 @@ $(document).on("click", ".add-column", function(e){
     }
 
     section.columns.push({
+        ...editor.columns.column.defaultProps,
         id: editor.utils.uuid("col"),
         width: 50,
         height: 450,
