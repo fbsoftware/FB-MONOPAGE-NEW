@@ -20,3 +20,34 @@ editor.render = function () {
 
     editor.renderPageStructure();
 };
+//=============================================
+// Aggiorna selezione senza ricostruire il Canvas
+//=============================================
+editor.refreshSelection = function () {
+
+    const $canvas = $("#canvas");
+
+    $canvas.find(
+        ".canvas-section, .canvas-column, .canvas-widget"
+    ).removeClass("selected");
+
+    const type = editor.state.selectedType;
+    const id = editor.state.selectedId;
+
+    if (!type || id == null) return;
+
+    const selectors = {
+        section: ".canvas-section",
+        column: ".canvas-column",
+        widget: ".canvas-widget"
+    };
+
+    const selector = selectors[type];
+
+    if (!selector) return;
+
+    $canvas.find(selector).filter(function () {
+        return $(this).attr("data-id") === String(id);
+    }).addClass("selected");
+
+};

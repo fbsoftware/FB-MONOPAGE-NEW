@@ -42,7 +42,7 @@ $(document).on("click", function(e){
     }
 
     editor.clearSelection();
-    editor.render();
+    editor.refreshSelection();
 });
 
 //=================================
@@ -688,33 +688,34 @@ editor.openDetailsTab = function(){
 //=============================================
 // SELEZIONE / DESELEZIONE CENTRALIZZATA
 //=============================================
-editor.clearSelection = function(){ 
-    editor.state.selectedType = null; 
-    editor.state.selectedId = null; };
+editor.clearSelection = function () {
+    editor.state.selectedType = null;
+    editor.state.selectedId = null;
+};
 
-editor.selectSection = function(id){
+editor.selectSection = function (id) {
     editor.clearSelection();
     editor.state.selectedType = "section";
     editor.state.selectedId = id;
-    editor.render();
+    editor.refreshSelection();
     editor.openSectionInspector(id);
     editor.openDetailsTab();
 };
 
-editor.selectColumn = function(id){
+editor.selectColumn = function (id) {
     editor.clearSelection();
     editor.state.selectedType = "column";
     editor.state.selectedId = id;
-    editor.render();
+    editor.refreshSelection();
     editor.openColumnInspector(id);
     editor.openDetailsTab();
 };
 
-editor.selectWidget = function(id){
+editor.selectWidget = function (id) {
     editor.clearSelection();
     editor.state.selectedType = "widget";
     editor.state.selectedId = id;
-    editor.render();
+    editor.refreshSelection();
     editor.openWidgetInspector(id);
     editor.openDetailsTab();
 };
@@ -1487,16 +1488,10 @@ $(document).on(
         const type = $(this).attr("data-structure-type");
         const id = $(this).attr("data-structure-id");
 
-/*        console.log(
-            "STRUTTURA SELECT:",
-            type,
-            id
-        );
-*/
         editor.state.selectedType = type;
         editor.state.selectedId = id;
 
-        editor.render();
+        editor.refreshSelection();
 
         if (type === "widget") {
             editor.openWidgetInspector(id);

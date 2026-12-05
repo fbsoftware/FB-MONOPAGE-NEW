@@ -3,7 +3,7 @@
         "tema": null,
         "page": "test",
         "version": "2.0",
-        "updated_at": "2026-12-04T18:00:11+01:00"
+        "updated_at": "2026-12-05T15:07:22+01:00"
     },
     "global": {
         "colors": {
@@ -42,7 +42,7 @@
             "columns": [
                 {
                     "id": "col-1796316032269-799",
-                    "height": 454,
+                    "height": 696,
                     "width": 50,
                     "padding": 0,
                     "margin": 0,
@@ -61,12 +61,20 @@
                             }
                         }
                     ]
+                },
+                {
+                    "id": "col-1796479446889-86",
+                    "width": 50,
+                    "height": 450,
+                    "padding": 0,
+                    "margin": 0,
+                    "widgets": []
                 }
             ]
         }
     ],
-    "selectedType": "widget",
-    "selectedId": "w1796319084672_1",
+    "selectedType": "column",
+    "selectedId": "col-1796316032269-799",
     "isDirty": true,
     "openInspectorGroup": "stile"
 }

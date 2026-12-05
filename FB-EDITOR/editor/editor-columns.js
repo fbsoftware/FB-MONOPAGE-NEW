@@ -208,17 +208,6 @@ editor.findColumnById = function(columnId){
 };
 
 //=================================
-// colonna selezionata
-//=================================
-editor.selectColumn = function(id){
-    editor.clearSelection();
-    editor.state.selectedType = "column";
-    editor.state.selectedId = id;
-    editor.render();
-    editor.openColumnInspector(id);
-};
-
-//=================================
 // apre inspector colonna
 //=================================
 editor.openColumnInspector = function(Id){
