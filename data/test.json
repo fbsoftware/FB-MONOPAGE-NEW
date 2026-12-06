@@ -3,7 +3,7 @@
         "tema": null,
         "page": "test",
         "version": "2.0",
-        "updated_at": "2026-12-06T17:26:26+01:00"
+        "updated_at": "2026-12-06T18:16:12+01:00"
     },
     "global": {
         "colors": {
@@ -33,38 +33,6 @@
         "fonts": []
     },
     "sections": [
-        {
-            "id": "sec-1796574072329-576",
-            "background": "var(--color-bg)",
-            "height": "490",
-            "padding": "10",
-            "margin": "13",
-            "columns": [
-                {
-                    "width": 50,
-                    "height": 450,
-                    "padding": 0,
-                    "margin": 0,
-                    "background": "var(--color-secondary)",
-                    "backgroundType": "color",
-                    "gradientType": "linear",
-                    "gradientColor1": "#066a0d",
-                    "gradientColor2": "#a1f7b2",
-                    "gradientAngle": 135,
-                    "customCss": "",
-                    "customClass": "",
-                    "id": "col-1796574072329-134",
-                    "widgets": []
-                }
-            ],
-            "backgroundImage": "assets\/galleries\/portfolio\/fael.jpg",
-            "backgroundGallery": "",
-            "backgroundSection": "",
-            "backgroundType": "image",
-            "gradientType": "linear",
-            "gradientAngle": "90",
-            "customCss": ""
-        },
         {
             "id": "sec-1796488418133-604",
             "background": "#ffffff",
@@ -103,14 +71,17 @@
                     ]
                 }
             ],
-            "backgroundImage": "",
+            "backgroundImage": "assets\/galleries\/varie\/curling-3.jpg",
             "backgroundGallery": "",
-            "backgroundSection": "fly",
-            "backgroundType": "section"
+            "backgroundSection": "",
+            "backgroundType": "image",
+            "backgroundPositionY": "31",
+            "overlayColor": "#f33f3f",
+            "overlayOpacity": "0"
         }
     ],
-    "selectedType": null,
-    "selectedId": null,
-    "isDirty": false,
+    "selectedType": "section",
+    "selectedId": "sec-1796488418133-604",
+    "isDirty": true,
     "openInspectorGroup": "stile"
 }

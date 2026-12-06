@@ -293,14 +293,16 @@ $(document).on("input change", "[data-section-field]", function(e){
     editor.state.isDirty = true;
 
     // Aggiornamento dinamico degli stili
-    if ([
-        "height", "padding", "margin", "background",
-        "gradientType", "gradientColor1", "gradientColor2",
-        "gradientAngle", "backgroundPositionY", "customCss"
-    ].includes(field)) {
-        editor.refreshSectionStyles(section);
-        return;
-    }
+    // Aggiornamento dinamico degli stili
+if ([
+    "height", "padding", "margin", "background",
+    "gradientType", "gradientColor1", "gradientColor2",
+    "gradientAngle", "backgroundPositionY", "customCss",
+    "overlayColor", "overlayOpacity"
+].includes(field)) {
+    editor.refreshSectionStyles(section);
+    return;
+}
 
     editor.render();
 
@@ -973,6 +975,14 @@ editor.refreshSectionStyles = function(section){
     if (!$section.length) return;
 
     editor.applySectionStyles($section, section);
+
+    //=================================
+    // Aggiornamento dinamico overlay
+    //=================================
+    $section.children(".section-overlay").css({
+        "background": section.overlayColor || "#000",
+        "opacity": section.overlayOpacity ?? 0.4
+    });
 
     $section.find(".fb-pdf-book-viewer").each(function(){
 
