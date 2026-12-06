@@ -292,6 +292,16 @@ $(document).on("input change", "[data-section-field]", function(e){
 
     editor.state.isDirty = true;
 
+    // Aggiornamento dinamico degli stili
+    if ([
+        "height", "padding", "margin", "background",
+        "gradientType", "gradientColor1", "gradientColor2",
+        "gradientAngle", "backgroundPositionY", "customCss"
+    ].includes(field)) {
+        editor.refreshSectionStyles(section);
+        return;
+    }
+
     editor.render();
 
 
@@ -368,6 +378,69 @@ editor.openSectionInspector = function(sectionId){
 };
 
 //=================================
+// Applica stili della sezione
+//=================================
+editor.applySectionStyles = function($section, section){
+
+    const bgImage = section.backgroundImage
+        ? `url('${editor.resolveAssetUrl(section.backgroundImage)}')`
+        : "none";
+
+    let sectionGradient = "";
+
+    if (section.backgroundType === "gradient") {
+
+        const color1 = section.gradientColor1 || "#066a0d";
+        const color2 = section.gradientColor2 || "#a1f7b2";
+
+        if (section.gradientType === "radial") {
+
+            sectionGradient =
+                `radial-gradient(circle, ${color1}, ${color2})`;
+
+        } else {
+
+            const angle = section.gradientAngle ?? 135;
+
+            sectionGradient =
+                `linear-gradient(${angle}deg, ${color1}, ${color2})`;
+        }
+    }
+
+    $section.removeAttr("style").css({
+
+        "background-color": section.background || "transparent",
+        "padding": (section.padding ?? 20) + "px",
+        "margin": (section.margin ?? 20) + "px",
+
+        "background-image":
+            section.backgroundType === "gradient"
+                ? sectionGradient
+                : bgImage,
+
+        "background-size": "cover",
+        "background-position": "center",
+        "position": "relative",
+        "overflow": "hidden",
+        "min-height": (section.height ?? 450) + "px",
+        "background-position-y":
+            (section.backgroundPositionY ?? 50) + "%"
+
+    });
+
+    if(section.customCss){
+
+        $section.attr(
+            "style",
+            ($section.attr("style") || "") + ";" + section.customCss
+        );
+
+    }
+
+};
+
+
+//=================================
 // Render section
 //=================================
 editor.renderSection = function(section, allowSlider = true){
@@ -378,56 +451,12 @@ editor.renderSection = function(section, allowSlider = true){
         ? "selected"
         : "";
 
-    const bgImage = section.backgroundImage
-        ? `url('${editor.resolveAssetUrl(section.backgroundImage)}')`
-        : "none";
-//=================================
-// Sfondo gradiente sezione
-//=================================
-let sectionGradient = "";
-
-if (section.backgroundType === "gradient") {
-
-    const color1 = section.gradientColor1 || "#066a0d";
-    const color2 = section.gradientColor2 || "#a1f7b2";
-
-    if (section.gradientType === "radial") {
-
-        sectionGradient = `radial-gradient(circle, ${color1}, ${color2})`;
-
-    } else {
-
-        const angle = section.gradientAngle ?? 135;
-
-        sectionGradient = `linear-gradient(${angle}deg, ${color1}, ${color2})`;
-    }
-}
-
-    const $section = $("<div id='" + section.anchor + "'>")
+    const $section = $("<div>")
+        .attr("id", section.anchor || "")
         .addClass(`canvas-section ${selected}`)
-        .attr("data-id", section.id)
-        .css("background-color", section.background || "transparent")
-        .css("padding", (section.padding ?? 20) + "px")
-        .css("margin", (section.margin ?? 20) + "px")
-        .css("background-image",
-                section.backgroundType === "gradient"
-                    ? sectionGradient
-                    : bgImage
-            )
-        .css("background-size", "cover")
-        .css("background-position", "center")
-        .css("position", "relative")
-        .css("overflow", "hidden")
-        .css("min-height", (section.height ?? 450) + "px")
-        .css("background-position-y",
-            (section.backgroundPositionY ?? 50) + "%")
+        .attr("data-id", section.id);
 
-    if(section.customCss){
-        $section.attr(
-            "style",
-            ($section.attr("style") || "") + ";" + section.customCss
-        );
-    }
+    editor.applySectionStyles($section, section);
 
     const $toolbar = $("<div>")
         .addClass("section-toolbar")
@@ -925,4 +954,34 @@ const res = await fetch(window.APP_URL + "/FB-EDITOR/templates/" + file);    con
     editor.state.selectedType = "section";
     editor.state.selectedId = section.id;
     editor.openSectionInspector(section.id);
+};
+//=================================
+// Aggiornamento dinamico sezione
+//=================================
+editor.refreshSectionStyles = function(section){
+
+    const $section = $("#canvas .canvas-section")
+        .filter(function(){
+            return $(this).attr("data-id") === String(section.id);
+        })
+        .filter(function(){
+            return !$(this).closest(
+                ".canvas-section-json-preview"
+            ).length;
+        });
+
+    if (!$section.length) return;
+
+    editor.applySectionStyles($section, section);
+
+    $section.find(".fb-pdf-book-viewer").each(function(){
+
+        const root = this;
+
+        requestAnimationFrame(function(){
+            root._fbPDFBook?.resize();
+        });
+
+    });
+
 };
